@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía Introductoria a UML | Ingeniería de Software</title>
+  <style>
+    :root {
+      --bg-body: #f4f7f9;
+      --bg-card: #ffffff;
+      --bg-soft-blue: #eaf3fa;
+      --bg-soft-green: #ebf7f1;
+      --bg-soft-gray: #f0f4f8;
+      --bg-code: #263238;
+      --text-main: #2c3e50;
+      --text-muted: #546e7a;
+      --text-code: #eceff1;
+      --primary: #3b7ea1;
+      --primary-dark: #285a75;
+      --secondary: #3d9970;
+      --border-color: #d9e2ec;
+      --shadow: 0 4px 12px rgba(44, 62, 80, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* Encabezado */
+    header {
+      background: linear-gradient(135deg, #dcecf7 0%, #e4f4ec 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background-color: #ffffff;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border-color);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* Barra de navegación fija */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      background-color: var(--bg-soft-blue);
+      color: var(--primary-dark);
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    section {
+      background-color: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section-number {
+      display: inline-block;
+      background-color: var(--bg-soft-blue);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--bg-soft-blue);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      color: var(--text-main);
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul, ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Cajas informativas y definiciones */
+    .callout {
+      background-color: var(--bg-soft-blue);
+      border-left: 4px solid var(--primary);
+      padding: 1.15rem 1.35rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.25rem 0;
+    }
+
+    .callout.green {
+      background-color: var(--bg-soft-green);
+      border-left-color: var(--secondary);
+    }
+
+    .callout strong {
+      color: var(--primary-dark);
+    }
+
+    .callout.green strong {
+      color: #256649;
+    }
+
+    /* Cuadrículas */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .card-mini {
+      background-color: var(--bg-soft-gray);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .card-mini.blue {
+      background-color: var(--bg-soft-blue);
+    }
+
+    .card-mini.green {
+      background-color: var(--bg-soft-green);
+    }
+
+    .card-mini h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-dark);
+    }
+
+    .card-mini.green h4 {
+      color: #256649;
+    }
+
+    /* Tarjetas de diagramas y ejemplos */
+    .diagram-block {
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-top: 1.75rem;
+      background-color: #fcfdfe;
+    }
+
+    .diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .diagram-header h3 {
+      margin: 0;
+      color: var(--primary-dark);
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      background-color: var(--bg-soft-blue);
+      color: var(--primary-dark);
+    }
+
+    .tag.green {
+      background-color: var(--bg-soft-green);
+      color: #256649;
+    }
+
+    .svg-container {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Acordeón para ver código PlantUML/Mermaid */
+    details {
+      margin-top: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--bg-soft-gray);
+    }
+
+    summary {
+      padding: 0.65rem 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--primary-dark);
+      user-select: none;
+    }
+
+    summary:hover {
+      background-color: var(--bg-soft-blue);
+      border-radius: 8px;
+    }
+
+    pre {
+      background-color: var(--bg-code);
+      color: var(--text-code);
+      padding: 1rem;
+      border-radius: 0 0 8px 8px;
+      overflow-x: auto;
+      font-family: "Fira Code", Consolas, Monaco, monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Tablas */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background-color: var(--bg-soft-blue);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9fbfc;
+    }
+
+    /* Pie de página */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      header h1 {
+        font-size: 1.7rem;
+      }
+      section {
+        padding: 1.5rem 1.15rem;
+      }
+      nav ul {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 0.25rem;
+      }
+      nav a {
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">Fundamentos de Ingeniería de Software</span>
+    <h1>Guía Introductoria a UML</h1>
+    <p>Aprende qué es el Lenguaje Unificado de Modelado, cómo visualizar la arquitectura y el comportamiento de un sistema, y qué diagrama elegir en cada etapa de tu proyecto.</p>
+  </header>
+
+  <nav aria-label="Navegación principal">
+    <ul>
+      <li><a href="#que-es-uml">1. ¿Qué es UML?</a></li>
+      <li><a href="#clasificacion">2. Clasificación</a></li>
+      <li><a href="#estructurales">3. Estructurales</a></li>
+      <li><a href="#comportamiento">4. Comportamiento</a></li>
+      <li><a href="#cuando-usar">5. Cuándo usarlo</a></li>
+      <li><a href="#guia-eleccion">6. Elegir diagrama</a></li>
+      <li><a href="#herramientas">7. Herramientas</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- APARTADO 1 -->
+    <section id="que-es-uml">
+      <span class="section-number">Apartado 1</span>
+      <h2>Qué es UML y sus aplicaciones en la ingeniería de software</h2>
+      
+      <p><strong>UML</strong> son las siglas en inglés de <em>Unified Modeling Language</em> (<strong>Lenguaje Unificado de Modelado</strong>). Es un lenguaje visual estándar que utiliza símbolos, cajas, líneas y etiquetas para diseñar, documentar y comunicar cómo está construido y cómo funciona un sistema de software.</p>
+
+      <div class="callout">
+        <strong>Definición clave:</strong> UML <strong>no es un lenguaje de programación</strong> (como Python, Java o C#). Es un lenguaje de <em>modelado visual</em>, equivalente a los planos arquitectónicos que dibujan los ingenieros civiles antes de poner el primer ladrillo de un edificio.
+      </div>
+
+      <h3>¿Por qué existe UML?</h3>
+      <p>En la década de 1990 existían decenas de formas distintas de dibujar diagramas de software, lo que causaba confusión entre equipos. Tres ingenieros (Grady Booch, Ivar Jacobson y James Rumbaugh) unificaron las mejores prácticas en un único estándar internacional administrado por el <em>Object Management Group (OMG)</em>. Gracias a esto, un desarrollador en cualquier parte del mundo puede leer un diagrama UML y entender el diseño sin ambigüedades.</p>
+
+      <h3>¿En qué etapas del desarrollo de software se utiliza?</h3>
+      <p>UML acompaña gran parte del <strong>Ciclo de Vida del Desarrollo de Software (SDLC)</strong> —el proceso estructurado que sigue un equipo desde que nace una idea hasta que el programa funciona—:</p>
+      <ul>
+        <li><strong>Análisis de requisitos:</strong> Se usa para entender qué necesita el cliente y qué acciones realizarán los usuarios dentro del sistema (por ejemplo, mediante diagramas de casos de uso).</li>
+        <li><strong>Diseño del sistema:</strong> Permite planificar la estructura interna del código, las relaciones entre datos, las pantallas y la comunicación entre servidores antes de empezar a programar.</li>
+        <li><strong>Implementación (programación):</strong> Sirve como mapa guía para los programadores. Algunas herramientas incluso generan código base automáticamente a partir de diagramas UML.</li>
+        <li><strong>Pruebas y mantenimiento:</strong> Facilita detectar errores de lógica y ayuda a que nuevos integrantes del equipo comprendan rápidamente un proyecto ya existente.</li>
+      </ul>
+    </section>
+
+    <!-- APARTADO 2 -->
+    <section id="clasificacion">
+      <span class="section-number">Apartado 2</span>
+      <h2>Tipos de diagramas UML</h2>
+      
+      <p>El estándar UML 2.5 define <strong>14 tipos de diagramas</strong> oficiales. Para facilitar su estudio y aplicación, se dividen en dos grandes categorías según la perspectiva desde la que analizan el software:</p>
+
+      <div class="grid-2">
+        <div class="card-mini blue">
+          <h4>1. Diagramas Estructurales (Estáticos)</h4>
+          <p>Muestran el <strong>esqueleto</strong> del sistema: qué elementos existen, cómo están organizados y cómo se conectan entre sí, sin importar el paso del tiempo. Responden a la pregunta: <em>"¿Qué piezas forman el software?"</em></p>
+          <p><strong>Principales:</strong> Clases, Componentes, Objetos y Despliegue.</p>
+        </div>
+
+        <div class="card-mini green">
+          <h4>2. Diagramas de Comportamiento (Dinámicos)</h4>
+          <p>Muestran el sistema en <strong>movimiento</strong>: qué ocurre cuando los usuarios interactúan con él, en qué orden se ejecutan los procesos y cómo cambian los datos con el tiempo. Responden a la pregunta: <em>"¿Qué hace el software?"</em></p>
+          <p><strong>Principales:</strong> Casos de Uso, Actividades, Secuencia y Estados.</p>
+        </div>
+      </div>
+
+      <!-- Esquema visual general -->
+      <div class="svg-container" aria-label="Mapa conceptual de clasificación UML">
+        <svg viewBox="0 0 760 220" width="760" height="220" role="img">
+          <rect x="280" y="15" width="200" height="44" rx="8" fill="#3b7ea1" />
+          <text x="380" y="42" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Diagramas UML</text>
+
+          <!-- Líneas conectoras -->
+          <path d="M 380 59 L 380 85 L 185 85 L 185 105" stroke="#78909c" stroke-width="2" fill="none" />
+          <path d="M 380 85 L 575 85 L 575 105" stroke="#78909c" stroke-width="2" fill="none" />
+
+          <!-- Rama Estructural -->
+          <rect x="65" y="105" width="240" height="40" rx="8" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="1.5" />
+          <text x="185" y="130" fill="#285a75" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Estructurales (Estáticos)</text>
+          <text x="185" y="168" fill="#546e7a" font-family="sans-serif" font-size="12" text-anchor="middle">Clases • Componentes</text>
+          <text x="185" y="188" fill="#546e7a" font-family="sans-serif" font-size="12" text-anchor="middle">Objetos • Despliegue</text>
+
+          <!-- Rama Comportamiento -->
+          <rect x="455" y="105" width="240" height="40" rx="8" fill="#ebf7f1" stroke="#3d9970" stroke-width="1.5" />
+          <text x="575" y="130" fill="#256649" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Comportamiento (Dinámicos)</text>
+          <text x="575" y="168" fill="#546e7a" font-family="sans-serif" font-size="12" text-anchor="middle">Casos de Uso • Actividades</text>
+          <text x="575" y="188" fill="#546e7a" font-family="sans-serif" font-size="12" text-anchor="middle">Secuencia • Estados</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- APARTADO 3 -->
+    <section id="estructurales">
+      <span class="section-number">Apartado 3</span>
+      <h2>Diagramas estructurales (estáticos)</h2>
+      
+      <p>Los diagramas estructurales representan la arquitectura fija del sistema. Son como una fotografía de los planos de una casa: muestran habitaciones, paredes y tuberías, pero no a las personas caminando dentro.</p>
+
+      <!-- 3.1 Diagrama de Clases -->
+      <div class="diagram-block">
+        <div class="diagram-header">
+          <h3>3.1. Diagrama de Clases</h3>
+          <span class="tag">El más utilizado en desarrollo</span>
+        </div>
+        <p>Es la base de la <strong>Programación Orientada a Objetos (POO)</strong> —un estilo de programación que organiza el código en "moldes" llamados <em>clases</em>—. Cada clase se dibuja como un rectángulo dividido en tres partes: <strong>nombre</strong>, <strong>atributos</strong> (datos o características) y <strong>métodos</strong> (acciones o funciones).</p>
+        <p><strong>Ejemplo (Sistema de Biblioteca):</strong> Muestra la relación entre un <code>Socio</code>, un <code>Préstamo</code> y un <code>Libro</code>. Un socio puede realizar muchos préstamos (<code>1</code> a <code>0..*</code>), y cada préstamo incluye uno o varios libros.</p>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 740 230" width="740" height="230" role="img" aria-label="Diagrama de clases de una biblioteca">
+            <!-- Clase Socio -->
+            <rect x="20" y="30" width="190" height="165" rx="6" fill="#ffffff" stroke="#3b7ea1" stroke-width="2"/>
+            <rect x="20" y="30" width="190" height="34" rx="6" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="2"/>
+            <text x="115" y="52" font-family="sans-serif" font-size="14" font-weight="bold" fill="#285a75" text-anchor="middle">Socio</text>
+            <line x1="20" y1="125" x2="210" y2="125" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="30" y="83" font-family="monospace" font-size="12" fill="#2c3e50">- idSocio: int</text>
+            <text x="30" y="101" font-family="monospace" font-size="12" fill="#2c3e50">- nombre: String</text>
+            <text x="30" y="117" font-family="monospace" font-size="12" fill="#2c3e50">- correo: String</text>
+            <text x="30" y="148" font-family="monospace" font-size="12" fill="#2c3e50">+ registrar(): void</text>
+            <text x="30" y="168" font-family="monospace" font-size="12" fill="#2c3e50">+ solicitarLibro(): bool</text>
+
+            <!-- Relación Socio - Prestamo -->
+            <line x1="210" y1="112" x2="275" y2="112" stroke="#546e7a" stroke-width="2"/>
+            <text x="218" y="104" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">1</text>
+            <text x="248" y="104" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">0..*</text>
+
+            <!-- Clase Prestamo -->
+            <rect x="275" y="30" width="195" height="165" rx="6" fill="#ffffff" stroke="#3b7ea1" stroke-width="2"/>
+            <rect x="275" y="30" width="195" height="34" rx="6" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="2"/>
+            <text x="372" y="52" font-family="sans-serif" font-size="14" font-weight="bold" fill="#285a75" text-anchor="middle">Préstamo</text>
+            <line x1="275" y1="125" x2="470" y2="125" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="285" y="83" font-family="monospace" font-size="12" fill="#2c3e50">- idPrestamo: int</text>
+            <text x="285" y="101" font-family="monospace" font-size="12" fill="#2c3e50">- fechaInicio: Date</text>
+            <text x="285" y="117" font-family="monospace" font-size="12" fill="#2c3e50">- fechaDevolucion: Date</text>
+            <text x="285" y="148" font-family="monospace" font-size="12" fill="#2c3e50">+ calcularMulta(): float</text>
+            <text x="285" y="168" font-family="monospace" font-size="12" fill="#2c3e50">+ cerrarPrestamo(): void</text>
+
+            <!-- Relación Prestamo - Libro -->
+            <line x1="470" y1="112" x2="530" y2="112" stroke="#546e7a" stroke-width="2"/>
+            <text x="476" y="104" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">0..*</text>
+            <text x="504" y="104" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2c3e50">1..*</text>
+
+            <!-- Clase Libro -->
+            <rect x="530" y="30" width="190" height="165" rx="6" fill="#ffffff" stroke="#3b7ea1" stroke-width="2"/>
+            <rect x="530" y="30" width="190" height="34" rx="6" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="2"/>
+            <text x="625" y="52" font-family="sans-serif" font-size="14" font-weight="bold" fill="#285a75" text-anchor="middle">Libro</text>
+            <line x1="530" y1="125" x2="720" y2="125" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="540" y="83" font-family="monospace" font-size="12" fill="#2c3e50">- isbn: String</text>
+            <text x="540" y="101" font-family="monospace" font-size="12" fill="#2c3e50">- titulo: String</text>
+            <text x="540" y="117" font-family="monospace" font-size="12" fill="#2c3e50">- disponible: bool</text>
+            <text x="540" y="148" font-family="monospace" font-size="12" fill="#2c3e50">+ prestar(): void</text>
+            <text x="540" y="168" font-family="monospace" font-size="12" fill="#2c3e50">+ devolver(): void</text>
+          </svg>
+        </div>
+
+        <details>
+          <summary>Ver código equivalente en Mermaid</summary>
+          <pre>classDiagram
+    class Socio {
+        -int idSocio
+        -String nombre
+        -String correo
+        +registrar() void
+        +solicitarLibro() bool
+    }
+    class Prestamo {
+        -int idPrestamo
+        -Date fechaInicio
+        -Date fechaDevolucion
+        +calcularMulta() float
+        +cerrarPrestamo() void
+    }
+    class Libro {
+        -String isbn
+        -String titulo
+        -bool disponible
+        +prestar() void
+        +devolver() void
+    }
+    Socio "1" -- "0..*" Prestamo
+    Prestamo "0..*" -- "1..*" Libro</pre>
+        </details>
+      </div>
+
+      <!-- 3.2 Diagrama de Objetos -->
+      <div class="diagram-block">
+        <div class="diagram-header">
+          <h3>3.2. Diagrama de Objetos</h3>
+          <span class="tag">Instantánea de datos reales</span>
+        </div>
+        <p>Es una "fotografía en un instante concreto" de un diagrama de clases. Mientras la clase es el molde abstracto (<code>Libro</code>), el objeto es un ejemplo real con valores específicos (<code>libro1: Libro</code> con título <em>"Cien años de soledad"</em>). Los nombres siempre van subrayados.</p>
+        <p><strong>Ejemplo (Sistema de Biblioteca):</strong> Muestra a la socia <em>Ana Gómez</em> con un préstamo activo del libro <em>"Clean Code"</em>.</p>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 720 150" width="720" height="150" role="img" aria-label="Diagrama de objetos de un préstamo real">
+            <!-- Objeto Socio -->
+            <rect x="20" y="25" width="200" height="95" rx="6" fill="#ffffff" stroke="#3b7ea1" stroke-width="2"/>
+            <rect x="20" y="25" width="200" height="30" rx="6" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="2"/>
+            <text x="120" y="45" font-family="sans-serif" font-size="13" font-weight="bold" fill="#285a75" text-anchor="middle" text-decoration="underline">socia1 : Socio</text>
+            <text x="32" y="76" font-family="monospace" font-size="12" fill="#2c3e50">idSocio = 104</text>
+            <text x="32" y="96" font-family="monospace" font-size="12" fill="#2c3e50">nombre = "Ana Gómez"</text>
+
+            <line x1="220" y1="72" x2="265" y2="72" stroke="#546e7a" stroke-width="2"/>
+
+            <!-- Objeto Prestamo -->
+            <rect x="265" y="25" width="195" height="95" rx="6" fill="#ffffff" stroke="#3b7ea1" stroke-width="2"/>
+            <rect x="265" y="25" width="195" height="30" rx="6" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="2"/>
+            <text x="362" y="45" font-family="sans-serif" font-size="13" font-weight="bold" fill="#285a75" text-anchor="middle" text-decoration="underline">prestamo55 : Préstamo</text>
+            <text x="277" y="76" font-family="monospace" font-size="12" fill="#2c3e50">idPrestamo = 55</text>
+            <text x="277" y="96" font-family="monospace" font-size="12" fill="#2c3e50">fechaInicio = "2026-11-10"</text>
+
+            <line x1="460" y1="72" x2="505" y2="72" stroke="#546e7a" stroke-width="2"/>
+
+            <!-- Objeto Libro -->
+            <rect x="505" y="25" width="195" height="95" rx="6" fill="#ffffff" stroke="#3b7ea1" stroke-width="2"/>
+            <rect x="505" y="25" width="195" height="30" rx="6" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="2"/>
+            <text x="602" y="45" font-family="sans-serif" font-size="13" font-weight="bold" fill="#285a75" text-anchor="middle" text-decoration="underline">libro12 : Libro</text>
+            <text x="517" y="76" font-family="monospace" font-size="12" fill="#2c3e50">titulo = "Clean Code"</text>
+            <text x="517" y="96" font-family="monospace" font-size="12" fill="#2c3e50">disponible = false</text>
+          </svg>
+        </div>
+
+        <details>
+          <summary>Ver código equivalente en PlantUML</summary>
+          <pre>@startuml
+object "socia1 : Socio" as s1 {
+  idSocio = 104
+  nombre = "Ana Gómez"
+}
+object "prestamo55 : Préstamo" as p1 {
+  idPrestamo = 55
+  fechaInicio = "2026-11-10"
+}
+object "libro12 : Libro" as l1 {
+  titulo = "Clean Code"
+  disponible = false
+}
+s1 -- p1
+p1 -- l1
+@enduml</pre>
+        </details>
+      </div>
+
+      <!-- 3.3 Diagrama de Componentes -->
+      <div class="diagram-block">
+        <div class="diagram-header">
+          <h3>3.3. Diagrama de Componentes</h3>
+          <span class="tag">Arquitectura modular</span>
+        </div>
+        <p>Muestra cómo se divide un sistema grande en módulos independientes o <strong>componentes</strong> (como piezas de Lego) y cómo se comunican entre sí a través de <strong>interfaces</strong> (puertos de conexión o APIs). Es muy útil para dividir el trabajo entre distintos equipos.</p>
+        <p><strong>Ejemplo (Tienda en Línea):</strong> La interfaz web de la tienda se comunica con el módulo de <em>Gestión de Pedidos</em>, el cual a su vez consume los servicios de <em>Inventario</em> y una <em>Pasarela de Pagos</em> externa.</p>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 720 220" width="720" height="220" role="img" aria-label="Diagrama de componentes de una tienda en línea">
+            <defs>
+              <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#3b7ea1" />
+              </marker>
+            </defs>
+
+            <!-- Componente Web -->
+            <rect x="25" y="75" width="175" height="70" rx="8" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="2"/>
+            <rect x="172" y="85" width="18" height="14" fill="#ffffff" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="105" y="106" font-family="sans-serif" font-size="12" fill="#546e7a" text-anchor="middle">«componente»</text>
+            <text x="105" y="125" font-family="sans-serif" font-size="14" font-weight="bold" fill="#285a75" text-anchor="middle">Tienda Web</text>
+
+            <!-- Flecha -->
+            <line x1="200" y1="110" x2="265" y2="110" stroke="#3b7ea1" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowBlue)"/>
+            <text x="232" y="100" font-family="sans-serif" font-size="11" fill="#546e7a" text-anchor="middle">API REST</text>
+
+            <!-- Componente Pedidos -->
+            <rect x="270" y="75" width="185" height="70" rx="8" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="2"/>
+            <rect x="427" y="85" width="18" height="14" fill="#ffffff" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="355" y="106" font-family="sans-serif" font-size="12" fill="#546e7a" text-anchor="middle">«componente»</text>
+            <text x="355" y="125" font-family="sans-serif" font-size="14" font-weight="bold" fill="#285a75" text-anchor="middle">Gestión de Pedidos</text>
+
+            <!-- Flechas hacia Inventario y Pagos -->
+            <path d="M 455 95 L 515 55" stroke="#3b7ea1" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowBlue)"/>
+            <path d="M 455 125 L 515 165" stroke="#3b7ea1" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowBlue)"/>
+
+            <!-- Componente Inventario -->
+            <rect x="520" y="20" width="175" height="65" rx="8" fill="#ffffff" stroke="#3b7ea1" stroke-width="2"/>
+            <text x="607" y="48" font-family="sans-serif" font-size="11" fill="#546e7a" text-anchor="middle">«componente»</text>
+            <text x="607" y="67" font-family="sans-serif" font-size="13" font-weight="bold" fill="#285a75" text-anchor="middle">Control Inventario</text>
+
+            <!-- Componente Pagos -->
+            <rect x="520" y="135" width="175" height="65" rx="8" fill="#ebf7f1" stroke="#3d9970" stroke-width="2"/>
+            <text x="607" y="163" font-family="sans-serif" font-size="11" fill="#546e7a" text-anchor="middle">«externo»</text>
+            <text x="607" y="182" font-family="sans-serif" font-size="13" font-weight="bold" fill="#256649" text-anchor="middle">Pasarela de Pagos</text>
+          </svg>
+        </div>
+
+        <details>
+          <summary>Ver código equivalente en PlantUML</summary>
+          <pre>@startuml
+[Tienda Web] ..> [Gestión de Pedidos] : API REST
+[Gestión de Pedidos] ..> [Control Inventario]
+[Gestión de Pedidos] ..> [Pasarela de Pagos]
+@enduml</pre>
+        </details>
+      </div>
+
+      <!-- 3.4 Diagrama de Despliegue -->
+      <div class="diagram-block">
+        <div class="diagram-header">
+          <h3>3.4. Diagrama de Despliegue</h3>
+          <span class="tag">Infraestructura y hardware</span>
+        </div>
+        <p>Describe dónde se instalará y ejecutará el software en el mundo físico o en la nube. Utiliza cajas en 3D llamadas <strong>nodos</strong> (servidores, computadoras, celulares) y muestra qué programas viven dentro de cada equipo y cómo se conectan por red.</p>
+        <p><strong>Ejemplo (Tienda en Línea):</strong> El navegador del cliente se conecta por HTTPS a un servidor web en la nube, el cual consulta a un servidor dedicado de base de datos.</p>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 720 190" width="720" height="190" role="img" aria-label="Diagrama de despliegue de una tienda en línea">
+            <!-- Nodo Cliente -->
+            <polygon points="20,45 35,30 215,30 200,45" fill="#dcecf7" stroke="#3b7ea1" stroke-width="1.5"/>
+            <polygon points="200,45 215,30 215,145 200,160" fill="#c6e0f2" stroke="#3b7ea1" stroke-width="1.5"/>
+            <rect x="20" y="45" width="180" height="115" fill="#ffffff" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="110" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#285a75" text-anchor="middle">«dispositivo» PC Cliente</text>
+            <rect x="40" y="85" width="140" height="50" rx="6" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="1"/>
+            <text x="110" y="114" font-family="sans-serif" font-size="12" fill="#2c3e50" text-anchor="middle">Navegador Web</text>
+
+            <!-- Conexión HTTPS -->
+            <line x1="215" y1="95" x2="265" y2="95" stroke="#546e7a" stroke-width="2"/>
+            <text x="240" y="85" font-family="sans-serif" font-size="11" font-weight="bold" fill="#546e7a" text-anchor="middle">HTTPS</text>
+
+            <!-- Nodo Servidor App -->
+            <polygon points="265,45 280,30 465,30 450,45" fill="#dcecf7" stroke="#3b7ea1" stroke-width="1.5"/>
+            <polygon points="450,45 465,30 465,145 450,160" fill="#c6e0f2" stroke="#3b7ea1" stroke-width="1.5"/>
+            <rect x="265" y="45" width="185" height="115" fill="#ffffff" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="357" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#285a75" text-anchor="middle">«nube» Servidor Web</text>
+            <rect x="285" y="85" width="145" height="50" rx="6" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="1"/>
+            <text x="357" y="114" font-family="sans-serif" font-size="12" fill="#2c3e50" text-anchor="middle">App Tienda (Node.js)</text>
+
+            <!-- Conexión TCP/SQL -->
+            <line x1="465" y1="95" x2="515" y2="95" stroke="#546e7a" stroke-width="2"/>
+            <text x="490" y="85" font-family="sans-serif" font-size="11" font-weight="bold" fill="#546e7a" text-anchor="middle">TCP/IP</text>
+
+            <!-- Nodo BD -->
+            <polygon points="515,45 530,30 705,30 690,45" fill="#d8f0e4" stroke="#3d9970" stroke-width="1.5"/>
+            <polygon points="690,45 705,30 705,145 690,160" fill="#bce3cf" stroke="#3d9970" stroke-width="1.5"/>
+            <rect x="515" y="45" width="175" height="115" fill="#ffffff" stroke="#3d9970" stroke-width="1.5"/>
+            <text x="602" y="68" font-family="sans-serif" font-size="12" font-weight="bold" fill="#256649" text-anchor="middle">«servidor» Base Datos</text>
+            <rect x="535" y="85" width="135" height="50" rx="6" fill="#ebf7f1" stroke="#3d9970" stroke-width="1"/>
+            <text x="602" y="114" font-family="sans-serif" font-size="12" fill="#2c3e50" text-anchor="middle">PostgreSQL</text>
+          </svg>
+        </div>
+
+        <details>
+          <summary>Ver código equivalente en PlantUML</summary>
+          <pre>@startuml
+node "PC Cliente" {
+  [Navegador Web]
+}
+node "Servidor Web" {
+  [App Tienda (Node.js)]
+}
+node "Servidor Base de Datos" {
+  database "PostgreSQL"
+}
+[Navegador Web] -- [App Tienda (Node.js)] : HTTPS
+[App Tienda (Node.js)] -- [PostgreSQL] : TCP/IP
+@enduml</pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- APARTADO 4 -->
+    <section id="comportamiento">
+      <span class="section-number">Apartado 4</span>
+      <h2>Diagramas de comportamiento (dinámicos)</h2>
+      
+      <p>Los diagramas de comportamiento explican qué sucede cuando el software se pone en marcha. Muestran flujos de trabajo, interacciones con los usuarios y el orden cronológico de los mensajes.</p>
+
+      <!-- 4.1 Casos de Uso -->
+      <div class="diagram-block">
+        <div class="diagram-header">
+          <h3>4.1. Diagrama de Casos de Uso</h3>
+          <span class="tag green">Ideal para hablar con clientes</span>
+        </div>
+        <p>Resume de forma visual todas las funciones que ofrece un sistema desde el punto de vista del usuario. Utiliza figuras humanas llamadas <strong>actores</strong> (personas u otros sistemas externos) y óvalos llamados <strong>casos de uso</strong> (las acciones o metas que el actor quiere lograr).</p>
+        <p><strong>Ejemplo (Cajero Automático - ATM):</strong> El <em>Cliente</em> puede consultar saldo, retirar efectivo y depositar dinero, mientras que el <em>Técnico</em> realiza el mantenimiento.</p>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 680 250" width="680" height="250" role="img" aria-label="Diagrama de casos de uso de un cajero automático">
+            <!-- Límite del sistema -->
+            <rect x="190" y="15" width="300" height="220" rx="12" fill="#fcfdfe" stroke="#3d9970" stroke-width="2"/>
+            <text x="340" y="38" font-family="sans-serif" font-size="14" font-weight="bold" fill="#256649" text-anchor="middle">Sistema Cajero Automático</text>
+
+            <!-- Actor Cliente -->
+            <circle cx="80" cy="85" r="14" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="2"/>
+            <line x1="80" y1="99" x2="80" y2="140" stroke="#3b7ea1" stroke-width="2"/>
+            <line x1="55" y1="115" x2="105" y2="115" stroke="#3b7ea1" stroke-width="2"/>
+            <line x1="80" y1="140" x2="60" y2="170" stroke="#3b7ea1" stroke-width="2"/>
+            <line x1="80" y1="140" x2="100" y2="170" stroke="#3b7ea1" stroke-width="2"/>
+            <text x="80" y="190" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50" text-anchor="middle">Cliente</text>
+
+            <!-- Actor Técnico -->
+            <circle cx="600" cy="125" r="14" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="2"/>
+            <line x1="600" y1="139" x2="600" y2="180" stroke="#3b7ea1" stroke-width="2"/>
+            <line x1="575" y1="155" x2="625" y2="155" stroke="#3b7ea1" stroke-width="2"/>
+            <line x1="600" y1="180" x2="580" y2="210" stroke="#3b7ea1" stroke-width="2"/>
+            <line x1="600" y1="180" x2="620" y2="210" stroke="#3b7ea1" stroke-width="2"/>
+            <text x="600" y="230" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50" text-anchor="middle">Técnico Banco</text>
+
+            <!-- Casos de uso (Óvalos) -->
+            <ellipse cx="340" cy="75" rx="95" ry="22" fill="#ebf7f1" stroke="#3d9970" stroke-width="1.5"/>
+            <text x="340" y="80" font-family="sans-serif" font-size="13" fill="#2c3e50" text-anchor="middle">Consultar saldo</text>
+
+            <ellipse cx="340" cy="135" rx="95" ry="22" fill="#ebf7f1" stroke="#3d9970" stroke-width="1.5"/>
+            <text x="340" y="140" font-family="sans-serif" font-size="13" fill="#2c3e50" text-anchor="middle">Retirar efectivo</text>
+
+            <ellipse cx="340" cy="195" rx="95" ry="22" fill="#ebf7f1" stroke="#3d9970" stroke-width="1.5"/>
+            <text x="340" y="200" font-family="sans-serif" font-size="13" fill="#2c3e50" text-anchor="middle">Reponer billetes</text>
+
+            <!-- Líneas de asociación -->
+            <line x1="110" y1="115" x2="245" y2="75" stroke="#546e7a" stroke-width="1.5"/>
+            <line x1="110" y1="125" x2="245" y2="135" stroke="#546e7a" stroke-width="1.5"/>
+            <line x1="570" y1="160" x2="435" y2="195" stroke="#546e7a" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <details>
+          <summary>Ver código equivalente en PlantUML</summary>
+          <pre>@startuml
+left to right direction
+actor Cliente
+actor "Técnico Banco" as Tecnico
+
+rectangle "Sistema Cajero Automático" {
+  usecase "Consultar saldo" as UC1
+  usecase "Retirar efectivo" as UC2
+  usecase "Reponer billetes" as UC3
+}
+
+Cliente --> UC1
+Cliente --> UC2
+Tecnico --> UC3
+@enduml</pre>
+        </details>
+      </div>
+
+      <!-- 4.2 Diagrama de Actividades -->
+      <div class="diagram-block">
+        <div class="diagram-header">
+          <h3>4.2. Diagrama de Actividades</h3>
+          <span class="tag green">Flujo paso a paso</span>
+        </div>
+        <p>Es la evolución moderna de los diagramas de flujo tradicionales. Describe paso a paso un proceso de negocio o un algoritmo, mostrando dónde empieza (círculo negro relleno), las acciones (rectángulos redondeados), las decisiones con condiciones (rombos) y dónde termina (círculo con doble borde).</p>
+        <p><strong>Ejemplo (Cajero Automático - Retiro):</strong> El usuario ingresa su PIN; si es válido y tiene saldo suficiente, recibe el dinero; de lo contrario, el sistema muestra un error.</p>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 740 175" width="740" height="175" role="img" aria-label="Diagrama de actividades para retirar dinero">
+            <defs>
+              <marker id="arrowGray" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#546e7a" />
+              </marker>
+            </defs>
+
+            <!-- Inicio -->
+            <circle cx="30" cy="65" r="11" fill="#2c3e50"/>
+            <line x1="41" y1="65" x2="72" y2="65" stroke="#546e7a" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+            <!-- Paso 1 -->
+            <rect x="75" y="45" width="120" height="40" rx="18" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="135" y="70" font-family="sans-serif" font-size="12" fill="#2c3e50" text-anchor="middle">Ingresar PIN</text>
+            <line x1="195" y1="65" x2="232" y2="65" stroke="#546e7a" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+            <!-- Decisión Rombo -->
+            <polygon points="265,37 295,65 265,93 235,65" fill="#fff8e1" stroke="#d4a017" stroke-width="1.5"/>
+            <text x="265" y="25" font-family="sans-serif" font-size="11" font-weight="bold" fill="#546e7a" text-anchor="middle">¿PIN válido?</text>
+
+            <!-- Rama Sí -->
+            <line x1="295" y1="65" x2="350" y2="65" stroke="#546e7a" stroke-width="2" marker-end="url(#arrowGray)"/>
+            <text x="318" y="57" font-family="sans-serif" font-size="11" font-weight="bold" fill="#256649">[Sí]</text>
+
+            <rect x="353" y="45" width="135" height="40" rx="18" fill="#ebf7f1" stroke="#3d9970" stroke-width="1.5"/>
+            <text x="420" y="70" font-family="sans-serif" font-size="12" fill="#2c3e50" text-anchor="middle">Entregar efectivo</text>
+            <line x1="488" y1="65" x2="532" y2="65" stroke="#546e7a" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+            <rect x="535" y="45" width="125" height="40" rx="18" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="597" y="70" font-family="sans-serif" font-size="12" fill="#2c3e50" text-anchor="middle">Expulsar tarjeta</text>
+            <line x1="660" y1="65" x2="695" y2="65" stroke="#546e7a" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+            <!-- Fin -->
+            <circle cx="710" cy="65" r="12" fill="none" stroke="#2c3e50" stroke-width="2"/>
+            <circle cx="710" cy="65" r="7" fill="#2c3e50"/>
+
+            <!-- Rama No -->
+            <path d="M 265 93 L 265 138 L 350 138" stroke="#546e7a" stroke-width="2" fill="none" marker-end="url(#arrowGray)"/>
+            <text x="275" y="125" font-family="sans-serif" font-size="11" font-weight="bold" fill="#b03a2e">[No]</text>
+
+            <rect x="353" y="118" width="135" height="40" rx="18" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+            <text x="420" y="143" font-family="sans-serif" font-size="12" fill="#2c3e50" text-anchor="middle">Mostrar error</text>
+            <path d="M 488 138 L 597 138 L 597 88" stroke="#546e7a" stroke-width="2" fill="none" marker-end="url(#arrowGray)"/>
+          </svg>
+        </div>
+
+        <details>
+          <summary>Ver código equivalente en PlantUML</summary>
+          <pre>@startuml
+start
+:Ingresar PIN;
+if (¿PIN válido?) then (Sí)
+  :Entregar efectivo;
+else (No)
+  :Mostrar error;
+endif
+:Expulsar tarjeta;
+stop
+@enduml</pre>
+        </details>
+      </div>
+
+      <!-- 4.3 Diagrama de Secuencia -->
+      <div class="diagram-block">
+        <div class="diagram-header">
+          <h3>4.3. Diagrama de Secuencia</h3>
+          <span class="tag green">Orden cronológico de mensajes</span>
+        </div>
+        <p>Muestra cómo colaboran distintos objetos o módulos a lo largo del tiempo. Se lee de <strong>arriba hacia abajo</strong>. Cada participante tiene una línea vertical punteada llamada <strong>línea de vida</strong>, y las flechas horizontales representan llamadas a funciones o respuestas.</p>
+        <p><strong>Ejemplo (Cajero Automático):</strong> El <em>Cliente</em> solicita un retiro al <em>Cajero</em>, el Cajero verifica el saldo con el <em>Servidor Banco</em>, recibe la aprobación y entrega los billetes.</p>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 680 250" width="680" height="250" role="img" aria-label="Diagrama de secuencia de un retiro en cajero">
+            <!-- Participantes -->
+            <rect x="45" y="15" width="110" height="36" rx="6" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="100" y="38" font-family="sans-serif" font-size="13" font-weight="bold" fill="#285a75" text-anchor="middle">Cliente</text>
+
+            <rect x="285" y="15" width="110" height="36" rx="6" fill="#ebf7f1" stroke="#3d9970" stroke-width="1.5"/>
+            <text x="340" y="38" font-family="sans-serif" font-size="13" font-weight="bold" fill="#256649" text-anchor="middle">Cajero ATM</text>
+
+            <rect x="525" y="15" width="120" height="36" rx="6" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="585" y="38" font-family="sans-serif" font-size="13" font-weight="bold" fill="#285a75" text-anchor="middle">Servidor Banco</text>
+
+            <!-- Líneas de vida -->
+            <line x1="100" y1="51" x2="100" y2="235" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="5,5"/>
+            <line x1="340" y1="51" x2="340" y2="235" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="5,5"/>
+            <line x1="585" y1="51" x2="585" y2="235" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+            <!-- Mensaje 1 -->
+            <line x1="100" y1="85" x2="335" y2="85" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arrowGray)"/>
+            <text x="220" y="78" font-family="sans-serif" font-size="12" fill="#2c3e50" text-anchor="middle">1. solicitarRetiro($50)</text>
+
+            <!-- Mensaje 2 -->
+            <line x1="340" y1="125" x2="580" y2="125" stroke="#2c3e50" stroke-width="1.8" marker-end="url(#arrowGray)"/>
+            <text x="462" y="118" font-family="sans-serif" font-size="12" fill="#2c3e50" text-anchor="middle">2. validarSaldo(cuenta, $50)</text>
+
+            <!-- Mensaje 3 (Respuesta) -->
+            <line x1="585" y1="165" x2="345" y2="165" stroke="#3d9970" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowGray)"/>
+            <text x="462" y="158" font-family="sans-serif" font-size="12" fill="#256649" text-anchor="middle">3. saldoAprobado()</text>
+
+            <!-- Mensaje 4 (Respuesta) -->
+            <line x1="340" y1="205" x2="105" y2="205" stroke="#3d9970" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowGray)"/>
+            <text x="220" y="198" font-family="sans-serif" font-size="12" fill="#256649" text-anchor="middle">4. dispensarEfectivo($50)</text>
+          </svg>
+        </div>
+
+        <details>
+          <summary>Ver código equivalente en Mermaid</summary>
+          <pre>sequenceDiagram
+    participant Cliente
+    participant Cajero as Cajero ATM
+    participant Banco as Servidor Banco
+
+    Cliente->>Cajero: 1. solicitarRetiro($50)
+    Cajero->>Banco: 2. validarSaldo(cuenta, $50)
+    Banco-->>Cajero: 3. saldoAprobado()
+    Cajero-->>Cliente: 4. dispensarEfectivo($50)</pre>
+        </details>
+      </div>
+
+      <!-- 4.4 Diagrama de Estados -->
+      <div class="diagram-block">
+        <div class="diagram-header">
+          <h3>4.4. Diagrama de Estados (Máquina de Estados)</h3>
+          <span class="tag green">Ciclo de vida de un objeto</span>
+        </div>
+        <p>Muestra los distintos <strong>estados</strong> por los que pasa un único objeto durante su vida y qué <strong>eventos</strong> provocan que cambie de un estado a otro.</p>
+        <p><strong>Ejemplo (Pedido en Tienda en Línea):</strong> Un pedido nace como <em>Pendiente</em>, pasa a <em>Pagado</em> cuando se confirma la tarjeta, luego a <em>Enviado</em> y finaliza como <em>Entregado</em> (o puede pasar a <em>Cancelado</em> antes del envío).</p>
+
+        <div class="svg-container">
+          <svg viewBox="0 0 740 165" width="740" height="165" role="img" aria-label="Diagrama de estados de un pedido en línea">
+            <!-- Inicio -->
+            <circle cx="25" cy="55" r="10" fill="#2c3e50"/>
+            <line x1="35" y1="55" x2="68" y2="55" stroke="#546e7a" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+            <!-- Estado Pendiente -->
+            <rect x="72" y="33" width="110" height="44" rx="10" fill="#fff8e1" stroke="#d4a017" stroke-width="1.5"/>
+            <text x="127" y="60" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2c3e50" text-anchor="middle">Pendiente</text>
+
+            <!-- Transición Pago OK -->
+            <line x1="182" y1="55" x2="258" y2="55" stroke="#546e7a" stroke-width="2" marker-end="url(#arrowGray)"/>
+            <text x="220" y="46" font-family="sans-serif" font-size="11" fill="#546e7a" text-anchor="middle">pagoOK</text>
+
+            <!-- Estado Pagado -->
+            <rect x="262" y="33" width="110" height="44" rx="10" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="317" y="60" font-family="sans-serif" font-size="13" font-weight="bold" fill="#285a75" text-anchor="middle">Pagado</text>
+
+            <!-- Transición Despachar -->
+            <line x1="372" y1="55" x2="448" y2="55" stroke="#546e7a" stroke-width="2" marker-end="url(#arrowGray)"/>
+            <text x="410" y="46" font-family="sans-serif" font-size="11" fill="#546e7a" text-anchor="middle">despachar</text>
+
+            <!-- Estado Enviado -->
+            <rect x="452" y="33" width="110" height="44" rx="10" fill="#eaf3fa" stroke="#3b7ea1" stroke-width="1.5"/>
+            <text x="507" y="60" font-family="sans-serif" font-size="13" font-weight="bold" fill="#285a75" text-anchor="middle">Enviado</text>
+
+            <!-- Transición Recibir -->
+            <line x1="562" y1="55" x2="622" y2="55" stroke="#546e7a" stroke-width="2" marker-end="url(#arrowGray)"/>
+            <text x="592" y="46" font-family="sans-serif" font-size="11" fill="#546e7a" text-anchor="middle">recibir</text>
+
+            <!-- Estado Entregado -->
+            <rect x="625" y="33" width="100" height="44" rx="10" fill="#ebf7f1" stroke="#3d9970" stroke-width="2"/>
+            <text x="675" y="60" font-family="sans-serif" font-size="13" font-weight="bold" fill="#256649" text-anchor="middle">Entregado</text>
+
+            <!-- Rama Cancelado -->
+            <path d="M 127 77 L 127 130 L 258 130" stroke="#546e7a" stroke-width="1.8" fill="none" marker-end="url(#arrowGray)"/>
+            <text x="190" y="122" font-family="sans-serif" font-size="11" fill="#b03a2e" text-anchor="middle">cancelar</text>
+
+            <rect x="262" y="108" width="110" height="42" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+            <text x="317" y="134" font-family="sans-serif" font-size="13" font-weight="bold" fill="#922b21" text-anchor="middle">Cancelado</text>
+          </svg>
+        </div>
+
+        <details>
+          <summary>Ver código equivalente en Mermaid</summary>
+          <pre>stateDiagram-v2
+    [*] --> Pendiente
+    Pendiente --> Pagado : pagoOK
+    Pendiente --> Cancelado : cancelar
+    Pagado --> Enviado : despachar
+    Enviado --> Entregado : recibir
+    Entregado --> [*]
+    Cancelado --> [*]</pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- APARTADO 5 -->
+    <section id="cuando-usar">
+      <span class="section-number">Apartado 5</span>
+      <h2>Cuándo utilizar un diagrama UML</h2>
+      
+      <p>No es necesario dibujar los 14 tipos de diagramas UML en todos los proyectos. En el desarrollo profesional moderno (incluyendo metodologías ágiles como <em>Scrum</em>), UML se usa de forma práctica y selectiva cuando aporta claridad real:</p>
+
+      <ul>
+        <li><strong>Al iniciar un proyecto nuevo o módulo complejo:</strong> Antes de escribir código, ayuda a acordar entre todo el equipo cómo se estructurarán los datos y evitar rehacer trabajo más adelante.</li>
+        <li><strong>Para alinear expectativas con el cliente:</strong> Un diagrama de casos de uso o de actividades es mucho más fácil de entender para una persona no técnica que un documento de 50 páginas de texto.</li>
+        <li><strong>Cuando hay lógica crítica o delicada:</strong> En procesos de pagos, seguridad, reservas o estados de pedidos, dibujar una secuencia o máquina de estados permite descubrir casos borde y posibles errores antes de programar.</li>
+        <li><strong>Al integrar varios sistemas externos:</strong> Cuando tu aplicación debe conectarse con bancos, servicios de correo o aplicaciones móviles, los diagramas de componentes y despliegue aclaran quién envía qué información y por qué medio.</li>
+        <li><strong>Para incorporar nuevos programadores al equipo (Onboarding):</strong> Un par de diagramas actualizados de clases y arquitectura reducen de semanas a días el tiempo que tarda un desarrollador nuevo en comprender un proyecto.</li>
+      </ul>
+
+      <div class="callout green">
+        <strong>Regla de oro para principiantes:</strong> Usa UML como una herramienta de comunicación y pensamiento, no como burocracia. Si un boceto sencillo aclara una duda en 5 minutos, ya cumplió su objetivo.
+      </div>
+    </section>
+
+    <!-- APARTADO 6 -->
+    <section id="guia-eleccion">
+      <span class="section-number">Apartado 6</span>
+      <h2>Elige el tipo de diagrama adecuado</h2>
+      
+      <p>Cuando te enfrentes a un problema de diseño de software, utiliza esta tabla de referencia rápida para elegir el diagrama que mejor responde a tu necesidad:</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Necesidad o pregunta del equipo</th>
+              <th>Diagrama recomendado</th>
+              <th>Categoría</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"Necesito listar qué funciones tendrá el sistema y qué roles de usuario las usarán."</td>
+              <td><strong>Diagrama de Casos de Uso</strong></td>
+              <td>Comportamiento</td>
+            </tr>
+            <tr>
+              <td>"Quiero diseñar las tablas, entidades, atributos y relaciones de mi código orientado a objetos."</td>
+              <td><strong>Diagrama de Clases</strong></td>
+              <td>Estructural</td>
+            </tr>
+            <tr>
+              <td>"Debo explicar el paso a paso de un proceso de negocio con decisiones (Sí/No)."</td>
+              <td><strong>Diagrama de Actividades</strong></td>
+              <td>Comportamiento</td>
+            </tr>
+            <tr>
+              <td>"Quiero ver en qué orden exacto se comunican el Frontend, el Backend y la Base de Datos."</td>
+              <td><strong>Diagrama de Secuencia</strong></td>
+              <td>Comportamiento</td>
+            </tr>
+            <tr>
+              <td>"Un pedido, factura o usuario cambia de estado según ciertas acciones y necesito controlar esas reglas."</td>
+              <td><strong>Diagrama de Estados</strong></td>
+              <td>Comportamiento</td>
+            </tr>
+            <tr>
+              <td>"Necesito dividir el sistema en módulos independientes o microservicios conectados por APIs."</td>
+              <td><strong>Diagrama de Componentes</strong></td>
+              <td>Estructural</td>
+            </tr>
+            <tr>
+              <td>"Debo documentar en qué servidores, contenedores o dispositivos físicos correrá la aplicación."</td>
+              <td><strong>Diagrama de Despliegue</strong></td>
+              <td>Estructural</td>
+            </tr>
+            <tr>
+              <td>"Quiero ejemplificar una estructura de clases compleja usando datos reales de prueba."</td>
+              <td><strong>Diagrama de Objetos</strong></td>
+              <td>Estructural</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- APARTADO 7 -->
+    <section id="herramientas">
+      <span class="section-number">Apartado 7</span>
+      <h2>Herramientas para crear diagramas UML</h2>
+      
+      <p>Hoy en día existen dos grandes enfoques para crear diagramas UML: herramientas visuales de arrastrar y soltar (<em>drag-and-drop</em>) y herramientas basadas en texto (<em>Diagramas como Código</em>), donde escribes líneas simples y el programa dibuja el gráfico automáticamente.</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Herramienta</th>
+              <th>Descripción</th>
+              <th>Ideal para...</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>diagrams.net (Draw.io)</strong></td>
+              <td>Aplicación web y de escritorio gratuita, de código abierto, con plantillas listas para todos los diagramas UML. Se integra con Google Drive y GitHub.</td>
+              <td>Estudiantes y principiantes que buscan rapidez, cero costo y facilidad visual.</td>
+            </tr>
+            <tr>
+              <td><strong>Mermaid.js</strong></td>
+              <td>Herramienta de "diagramas como código" basada en texto sencillo. Está integrada de forma nativa en GitHub, GitLab, Notion y editores como VS Code.</td>
+              <td>Desarrolladores que quieren guardar sus diagramas junto al código fuente.</td>
+            </tr>
+            <tr>
+              <td><strong>PlantUML</strong></td>
+              <td>Potente generador basado en texto que soporta prácticamente los 14 diagramas del estándar UML con gran precisión técnica.</td>
+              <td>Ingenieros de software y equipos que documentan arquitecturas complejas en repositorios.</td>
+            </tr>
+            <tr>
+              <td><strong>Lucidchart</strong></td>
+              <td>Plataforma en la nube con interfaz moderna, edición colaborativa en tiempo real y plantillas profesionales. Tiene plan gratuito limitado.</td>
+              <td>Equipos de trabajo que necesitan colaborar simultáneamente en línea.</td>
+            </tr>
+            <tr>
+              <td><strong>StarUML</strong></td>
+              <td>Software de escritorio especializado en modelado profesional. Permite generar código fuente (Java, C++, Python) a partir de diagramas y viceversa.</td>
+              <td>Estudiantes universitarios avanzados y arquitectos de software.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Guía Introductoria a UML • Recurso educativo para estudiantes de Ingeniería de Software</p>
+  </footer>
+
+</body>
+</html>

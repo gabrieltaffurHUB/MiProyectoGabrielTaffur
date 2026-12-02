@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>SDLC Guide / CicloDev</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-primary": "#006398", "inverse-on-surface": "#283044", "on-surface": "#dae2fd", "on-tertiary-container": "#00311f", "tertiary-fixed": "#6ffbbe", "tertiary-container": "#00a572", "on-primary-fixed-variant": "#004b73", "on-primary-container": "#002c47", "primary-container": "#3198dc", "secondary-fixed": "#e1e0ff", "surface-container": "#171f33", "surface-tint": "#93ccff", "on-secondary": "#1000a9", "on-error": "#690005", "surface": "#0b1326", "tertiary-fixed-dim": "#4edea3", "secondary": "#c0c1ff", "error-container": "#93000a", "tertiary": "#4edea3", "on-primary": "#003351", "surface-container-high": "#222a3d", "primary-fixed": "#cce5ff", "outline": "#89929b", "secondary-fixed-dim": "#c0c1ff", "on-tertiary": "#003824", "on-background": "#dae2fd", "outline-variant": "#3f4850", "on-tertiary-fixed": "#002113", "error": "#ffb4ab", "primary-fixed-dim": "#93ccff", "surface-container-low": "#131b2e", "surface-bright": "#31394d", "surface-container-lowest": "#060e20", "on-error-container": "#ffdad6", "on-secondary-fixed": "#07006c", "on-primary-fixed": "#001d31", "secondary-container": "#3131c0", "on-tertiary-fixed-variant": "#005236", "inverse-surface": "#dae2fd", "on-surface-variant": "#bfc7d2", "surface-container-highest": "#2d3449", "primary": "#93ccff", "background": "#0b1326", "surface-variant": "#2d3449", "on-secondary-fixed-variant": "#2f2ebe", "on-secondary-container": "#b0b2ff", "surface-dim": "#0b1326" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "2rem", "space-xs": "0.25rem", "gutter-mobile": "1rem", "space-sm": "0.5rem", "space-xl": "2.5rem", "gutter": "1.5rem", "margin-mobile": "1rem", "space-md": "1rem", "space-lg": "1.5rem" }, "fontFamily": { "headline-lg": [ "Plus Jakarta Sans" ], "body-lg": [ "Inter" ], "label-code": [ "JetBrains Mono" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ], "display-hero": [ "Plus Jakarta Sans" ], "body-md": [ "Inter" ], "headline-sm": [ "Plus Jakarta Sans" ], "label-caps": [ "JetBrains Mono" ], "body-sm": [ "Inter" ], "headline-md": [ "Plus Jakarta Sans" ], "display-hero-mobile": [ "Plus Jakarta Sans" ] }, "fontSize": { "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "body-lg": [ "16px", { "lineHeight": "26px", "fontWeight": "400" } ], "label-code": [ "13px", { "lineHeight": "18px", "letterSpacing": "-0.01em", "fontWeight": "500" } ], "headline-lg-mobile": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" } ], "display-hero": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "800" } ], "body-md": [ "14px", { "lineHeight": "22px", "fontWeight": "400" } ], "headline-sm": [ "18px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "600" } ], "label-caps": [ "11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "display-hero-mobile": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" } ] } } } };</script></head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.25)]"><div class="h-16 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group" data-path="fases-del-sdlc" href="#"><div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors"><span class="material-symbols-outlined text-[20px]">hub</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface leading-tight">SDLC Guide</span><span class="font-label-caps text-label-caps text-tertiary tracking-wider uppercase leading-none">CicloDev // Docs</span></div></a></div><nav class="hidden lg:flex items-center gap-space-xs p-space-xs bg-surface-container-lowest rounded-xl" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="px-space-md py-space-sm rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="fases-del-sdlc" href="#">Fases del SDLC</a><a aria-current="page" class="px-space-md py-space-sm rounded-lg transition-colors bg-surface-container-high text-primary font-semibold" data-path="6-modelos-de-desarrollo" href="#">6 Modelos</a><a class="px-space-md py-space-sm rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="tabla-comparativa" href="#">Tabla Comparativa</a><a class="px-space-md py-space-sm rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="selector-de-proyectos" href="#">Selector de Proyectos</a><a class="px-space-md py-space-sm rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="glosario-tecnico" href="#">Glosario</a></nav><div class="flex items-center gap-space-sm"><div class="relative hidden sm:flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">search</span><input class="h-9 w-60 pl-9 pr-12 rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Buscar fase, artefacto o modelo..." type="text"/><span class="absolute right-2 px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-caps text-[10px]">⌘K</span></div><button class="h-9 px-space-sm rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center gap-space-xs" type="button"><span class="material-symbols-outlined text-[18px]">contrast</span><span class="hidden md:inline font-label-code text-[12px]">Modo</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full">
+<!-- Top Navigation & Progress Bar -->
+<div class="sticky top-16 z-40 bg-surface-container-lowest/90 backdrop-blur-md px-margin py-space-sm shadow-md">
+<div class="max-w-[1440px] mx-auto flex items-center justify-between gap-space-md overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-code text-label-code shrink-0">
+<span class="material-symbols-outlined text-[16px] text-primary">toc</span>
+<span class="font-bold text-on-surface uppercase tracking-wider">Índice // Navegación Rápida</span>
+</div>
+<nav class="flex items-center gap-space-xs shrink-0 font-body-sm text-body-sm">
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap" href="#sdlc-fases">7 Fases</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap" href="#cascada">1. Cascada</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap" href="#modelo-v">2. Modelo en V</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap" href="#incremental">3. Incremental</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap" href="#espiral">4. Espiral</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap" href="#scrum">5. Scrum</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap" href="#devops">6. DevOps</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-secondary hover:text-on-surface transition-colors whitespace-nowrap" href="#comparativa">Matriz Comparativa</a>
+<a class="px-space-sm py-1 rounded bg-primary-container text-on-primary-container font-medium hover:bg-primary transition-colors whitespace-nowrap flex items-center gap-1" href="#recomendador">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+          Recomendador
+        </a>
+</nav>
+</div>
+</div>
+<!-- HERO SECTION: High Editorial Impact & Precision -->
+<section class="relative w-full max-w-[1440px] mx-auto px-margin pt-space-xl pb-space-lg">
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-surface-container-low via-surface-container to-surface-container-lowest p-space-lg sm:p-space-xl shadow-xl">
+<!-- Background Ambient Circuit/Grid Glow -->
+<div class="absolute -right-20 -top-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -left-20 -bottom-20 w-96 h-96 bg-tertiary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-highest text-primary font-label-caps text-label-caps uppercase tracking-wider">
+              Ingeniería de Software Pedagógica
+            </span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-highest text-tertiary font-label-caps text-label-caps uppercase tracking-wider">
+              Nivel: Principiante a Avanzado
+            </span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-highest text-secondary font-label-caps text-label-caps uppercase tracking-wider">
+              Español Neutro &amp; Técnico
+            </span>
+</div>
+<h1 class="font-display-hero text-display-hero text-on-surface tracking-tight">
+            Guía Esencial del Ciclo de Vida del Desarrollo de Software (SDLC)
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+            Todo lo que necesitas saber sobre cómo nace, se construye, se prueba y evoluciona el software, explicado paso a paso sin tecnicismos complejos. Aprende a seleccionar la estrategia exacta para que tu aplicación sea confiable, entregue valor y no fracase en el intento.
+          </p>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-sm">
+<a class="px-space-md py-2.5 rounded-lg bg-primary text-on-primary font-headline-sm text-body-md font-semibold hover:bg-primary-container hover:text-on-primary-container transition-all flex items-center gap-space-xs shadow-md" href="#sdlc-fases">
+<span>Explorar las 7 Fases Universales</span>
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</a>
+<a class="px-space-md py-2.5 rounded-lg bg-surface-container-high text-on-surface font-body-md hover:bg-surface-bright transition-all flex items-center gap-space-xs" href="#recomendador">
+<span class="material-symbols-outlined text-[18px] text-tertiary">tune</span>
+<span>Test: ¿Qué modelo debo elegir?</span>
+</a>
+</div>
+</div>
+<!-- Quick Summary Micro-Bento Card -->
+<div class="lg:col-span-4 flex flex-col gap-space-sm bg-surface-container-lowest/80 p-space-md rounded-xl backdrop-blur-md shadow-lg">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-code text-label-code text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[16px]">info</span> ¿Por qué importa el SDLC?
+            </span>
+<span class="font-label-caps text-label-caps text-tertiary">ESTÁNDAR ISO/IEC 12207</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Construir software sin un ciclo formal equivale a levantar un rascacielos sin planos ni inspecciones. El SDLC reduce costos de errores hasta en un <span class="text-primary font-bold">100x</span> si se detectan en diseño versus producción.
+          </p>
+<div class="grid grid-cols-2 gap-space-xs pt-space-xs">
+<div class="p-space-xs rounded bg-surface-container flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">7</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Fases cardinales de todo sistema</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container flex flex-col">
+<span class="font-headline-sm text-headline-sm text-tertiary">6</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Modelos de ejecución analizados</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: LAS 7 FASES DEL CICLO DE VIDA (SECCIÓN INTRODUCTORIA OBLIGATORIA) -->
+<section class="w-full max-w-[1440px] mx-auto px-margin py-space-xl flex flex-col gap-space-lg" id="sdlc-fases">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[20px]">timeline</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider font-bold">Marco Fundamental de Ingeniería</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Las 7 Fases del Ciclo de Vida del Software</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+        Sin importar si utilizas metodologías ágiles de dos semanas o proyectos espaciales de varios años, todo producto de software pasa invariablemente por estos siete momentos esenciales de maduración técnica.
+      </p>
+</div>
+<!-- DIAGRAMA GENERAL SVG DEL SDLC -->
+<div class="w-full rounded-xl bg-surface-container-lowest p-space-md sm:p-space-lg shadow-xl overflow-hidden flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-code text-label-code text-on-surface font-semibold">Diagrama Vectorial Interactivo: Flujo Holístico SDLC</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">FLUJO SECUENCIAL Y RETROALIMENTACIÓN CONTINUA</span>
+</div>
+<!-- Native SVG Flowchart (Responsive, Scalable, Themed) -->
+<div class="w-full overflow-x-auto pb-space-xs">
+<svg class="w-full min-w-[900px] h-auto text-on-surface" viewbox="0 0 1120 180" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="sdlc-line-grad" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#3198dc"></stop>
+<stop offset="50%" stop-color="#4edea3"></stop>
+<stop offset="100%" stop-color="#c0c1ff"></stop>
+</lineargradient>
+<filter height="140%" id="node-glow" width="140%" x="-20%" y="-20%">
+<fedropshadow dx="0" dy="4" flood-color="#000000" flood-opacity="0.4" stddeviation="6"></fedropshadow>
+</filter>
+</defs>
+<!-- Continuous Connection Pipeline Track -->
+<path class="text-surface-container-highest" d="M 80 80 L 1040 80" stroke="currentColor" stroke-linecap="round" stroke-width="6"></path>
+<path d="M 80 80 L 1040 80" stroke="url(#sdlc-line-grad)" stroke-dasharray="6 6" stroke-linecap="round" stroke-width="3"></path>
+<!-- Loopback Arrow from Mantenimiento back to Planificación -->
+<path d="M 1040 80 C 1040 160, 80 160, 80 115" fill="none" opacity="0.6" stroke="#4edea3" stroke-dasharray="4 4" stroke-width="2"></path>
+<polygon fill="#4edea3" points="76,115 80,105 84,115"></polygon>
+<text fill="#bfc7d2" font-family="JetBrains Mono" font-size="11" letter-spacing="1" text-anchor="middle" x="560" y="165">BUCLE DE MEJORA Y EVOLUCIÓN CONTINUA</text>
+<!-- Node 1: Planificación -->
+<g class="cursor-pointer group" transform="translate(40, 25)">
+<rect class="transition-all group-hover:fill-surface-container-high" fill="#171f33" filter="url(#node-glow)" height="110" rx="8" width="90"></rect>
+<rect fill="#3198dc" height="4" rx="2" width="90" x="0" y="0"></rect>
+<circle cx="45" cy="35" fill="#0b1326" r="18"></circle>
+<text fill="#93ccff" font-family="Plus Jakarta Sans" font-size="16" font-weight="700" text-anchor="middle" x="45" y="40">1</text>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="45" y="72">Planificar</text>
+<text fill="#bfc7d2" font-family="Inter" font-size="10" text-anchor="middle" x="45" y="90">Viabilidad</text>
+</g>
+<!-- Arrow 1-2 -->
+<polygon fill="#93ccff" points="145,80 137,75 137,85"></polygon>
+<!-- Node 2: Análisis de Requisitos -->
+<g class="cursor-pointer group" transform="translate(160, 25)">
+<rect class="transition-all group-hover:fill-surface-container-high" fill="#171f33" filter="url(#node-glow)" height="110" rx="8" width="90"></rect>
+<rect fill="#3198dc" height="4" rx="2" width="90" x="0" y="0"></rect>
+<circle cx="45" cy="35" fill="#0b1326" r="18"></circle>
+<text fill="#93ccff" font-family="Plus Jakarta Sans" font-size="16" font-weight="700" text-anchor="middle" x="45" y="40">2</text>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="45" y="72">Requisitos</text>
+<text fill="#bfc7d2" font-family="Inter" font-size="10" text-anchor="middle" x="45" y="90">El "Qué"</text>
+</g>
+<!-- Arrow 2-3 -->
+<polygon fill="#93ccff" points="265,80 257,75 257,85"></polygon>
+<!-- Node 3: Diseño -->
+<g class="cursor-pointer group" transform="translate(280, 25)">
+<rect class="transition-all group-hover:fill-surface-container-high" fill="#171f33" filter="url(#node-glow)" height="110" rx="8" width="90"></rect>
+<rect fill="#00a572" height="4" rx="2" width="90" x="0" y="0"></rect>
+<circle cx="45" cy="35" fill="#0b1326" r="18"></circle>
+<text fill="#4edea3" font-family="Plus Jakarta Sans" font-size="16" font-weight="700" text-anchor="middle" x="45" y="40">3</text>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="45" y="72">Diseño</text>
+<text fill="#bfc7d2" font-family="Inter" font-size="10" text-anchor="middle" x="45" y="90">UX &amp; Arquitectura</text>
+</g>
+<!-- Arrow 3-4 -->
+<polygon fill="#4edea3" points="385,80 377,75 377,85"></polygon>
+<!-- Node 4: Desarrollo -->
+<g class="cursor-pointer group" transform="translate(400, 25)">
+<rect class="transition-all group-hover:fill-surface-container-high" fill="#171f33" filter="url(#node-glow)" height="110" rx="8" width="90"></rect>
+<rect fill="#00a572" height="4" rx="2" width="90" x="0" y="0"></rect>
+<circle cx="45" cy="35" fill="#0b1326" r="18"></circle>
+<text fill="#4edea3" font-family="Plus Jakarta Sans" font-size="16" font-weight="700" text-anchor="middle" x="45" y="40">4</text>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="45" y="72">Desarrollo</text>
+<text fill="#bfc7d2" font-family="Inter" font-size="10" text-anchor="middle" x="45" y="90">Código Fuente</text>
+</g>
+<!-- Arrow 4-5 -->
+<polygon fill="#4edea3" points="505,80 497,75 497,85"></polygon>
+<!-- Node 5: Pruebas QA -->
+<g class="cursor-pointer group" transform="translate(520, 25)">
+<rect class="transition-all group-hover:fill-surface-container-high" fill="#171f33" filter="url(#node-glow)" height="110" rx="8" width="90"></rect>
+<rect fill="#c0c1ff" height="4" rx="2" width="90" x="0" y="0"></rect>
+<circle cx="45" cy="35" fill="#0b1326" r="18"></circle>
+<text fill="#c0c1ff" font-family="Plus Jakarta Sans" font-size="16" font-weight="700" text-anchor="middle" x="45" y="40">5</text>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="45" y="72">Testing QA</text>
+<text fill="#bfc7d2" font-family="Inter" font-size="10" text-anchor="middle" x="45" y="90">Verificación</text>
+</g>
+<!-- Arrow 5-6 -->
+<polygon fill="#c0c1ff" points="625,80 617,75 617,85"></polygon>
+<!-- Node 6: Despliegue -->
+<g class="cursor-pointer group" transform="translate(640, 25)">
+<rect class="transition-all group-hover:fill-surface-container-high" fill="#171f33" filter="url(#node-glow)" height="110" rx="8" width="90"></rect>
+<rect fill="#c0c1ff" height="4" rx="2" width="90" x="0" y="0"></rect>
+<circle cx="45" cy="35" fill="#0b1326" r="18"></circle>
+<text fill="#c0c1ff" font-family="Plus Jakarta Sans" font-size="16" font-weight="700" text-anchor="middle" x="45" y="40">6</text>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="45" y="72">Despliegue</text>
+<text fill="#bfc7d2" font-family="Inter" font-size="10" text-anchor="middle" x="45" y="90">Pase a Prod</text>
+</g>
+<!-- Arrow 6-7 -->
+<polygon fill="#c0c1ff" points="745,80 737,75 737,85"></polygon>
+<!-- Node 7: Mantenimiento -->
+<g class="cursor-pointer group" transform="translate(760, 25)">
+<rect class="transition-all group-hover:fill-surface-container-high" fill="#171f33" filter="url(#node-glow)" height="110" rx="8" width="100"></rect>
+<rect fill="#4edea3" height="4" rx="2" width="100" x="0" y="0"></rect>
+<circle cx="50" cy="35" fill="#0b1326" r="18"></circle>
+<text fill="#4edea3" font-family="Plus Jakarta Sans" font-size="16" font-weight="700" text-anchor="middle" x="50" y="40">7</text>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="50" y="72">Mantenimiento</text>
+<text fill="#bfc7d2" font-family="Inter" font-size="10" text-anchor="middle" x="50" y="90">Soporte &amp; Parches</text>
+</g>
+</svg>
+</div>
+</div>
+<!-- Detailed 7 Phases Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- Fase 1 -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm font-bold">1</span>
+<span class="font-label-caps text-label-caps text-primary">FASE PREPARATORIA</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Planificación Inicial</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Consiste en evaluar la viabilidad del proyecto. Respondemos tres preguntas cruciales: ¿Es tecnológicamente realizable? ¿Tenemos el presupuesto y personal necesario? ¿Cuánto tiempo tomará?
+        </p>
+<div class="mt-auto pt-space-xs border-t border-surface-container-high flex flex-col gap-1">
+<span class="font-label-code text-[11px] text-primary">Entregable clave:</span>
+<span class="font-body-sm text-body-sm text-on-surface">Acta de constitución (Project Charter), estimación de costos y cronograma maestro.</span>
+</div>
+</div>
+<!-- Fase 2 -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm font-bold">2</span>
+<span class="font-label-caps text-label-caps text-primary">EL "QUÉ" DEL SISTEMA</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Análisis de Requisitos</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Entrevistar a los usuarios, líderes de negocio y clientes para documentar exactamente qué debe hacer el software (requisitos funcionales) y con qué estándares de rapidez y seguridad (no funcionales).
+        </p>
+<div class="mt-auto pt-space-xs border-t border-surface-container-high flex flex-col gap-1">
+<span class="font-label-code text-[11px] text-primary">Entregable clave:</span>
+<span class="font-body-sm text-body-sm text-on-surface">Documento SRS (Software Requirement Specification) o historias de usuario refinadas.</span>
+</div>
+</div>
+<!-- Fase 3 -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-headline-sm font-bold">3</span>
+<span class="font-label-caps text-label-caps text-tertiary">LOS PLANOS TÉCNICOS</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Diseño de Arquitectura y UX/UI</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Antes de escribir código, se trazan los planos. Diseñadores crean la experiencia visual e interactiva (wireframes y mockups), mientras los arquitectos deciden los servidores, bases de datos y seguridad.
+        </p>
+<div class="mt-auto pt-space-xs border-t border-surface-container-high flex flex-col gap-1">
+<span class="font-label-code text-[11px] text-tertiary">Entregable clave:</span>
+<span class="font-body-sm text-body-sm text-on-surface">Prototipos en Figma, diagramas de bases de datos relacionales y esquemas de microservicios.</span>
+</div>
+</div>
+<!-- Fase 4 -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-headline-sm font-bold">4</span>
+<span class="font-label-caps text-label-caps text-tertiary">CONSTRUCCIÓN</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Desarrollo / Programación</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Los ingenieros de software traducen los diseños y requisitos en código ejecutable. Se divide el trabajo en componentes (frontend, backend, APIs) siguiendo guías de estilo y estándares de código limpio.
+        </p>
+<div class="mt-auto pt-space-xs border-t border-surface-container-high flex flex-col gap-1">
+<span class="font-label-code text-[11px] text-tertiary">Entregable clave:</span>
+<span class="font-body-sm text-body-sm text-on-surface">Repositorio de código fuente con commits diarios y pruebas unitarias iniciales.</span>
+</div>
+</div>
+<!-- Fase 5 -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline-sm font-bold">5</span>
+<span class="font-label-caps text-label-caps text-secondary">CALIDAD Y CERTEZA</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pruebas / Testing QA</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Especialistas de control de calidad ponen a prueba el sistema buscando errores (bugs), vulnerabilidades y caídas de rendimiento antes de que el público real se enfrente a ellos.
+        </p>
+<div class="mt-auto pt-space-xs border-t border-surface-container-high flex flex-col gap-1">
+<span class="font-label-code text-[11px] text-secondary">Entregable clave:</span>
+<span class="font-body-sm text-body-sm text-on-surface">Matriz de pruebas ejecutadas, reporte de bugs cerrados y certificación de calidad.</span>
+</div>
+</div>
+<!-- Fase 6 -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline-sm font-bold">6</span>
+<span class="font-label-caps text-label-caps text-secondary">LANZAMIENTO AL MUNDO</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Despliegue / Implementación</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Poner la aplicación en servidores de producción accesibles por internet, tiendas de apps (App Store / Google Play) o terminales locales de usuarios finales, asegurando cero caídas.
+        </p>
+<div class="mt-auto pt-space-xs border-t border-surface-container-high flex flex-col gap-1">
+<span class="font-label-code text-[11px] text-secondary">Entregable clave:</span>
+<span class="font-body-sm text-body-sm text-on-surface">Builds en producción, plan de rollback de emergencia y manuales de usuario.</span>
+</div>
+</div>
+<!-- Fase 7: Span Full on Mobile/Tablet or special wide card -->
+<div class="md:col-span-2 lg:col-span-3 rounded-xl bg-surface-container-high p-space-md shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md max-w-2xl">
+<span class="w-10 h-10 rounded bg-tertiary text-on-tertiary flex items-center justify-center font-headline-sm font-bold shrink-0">7</span>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">Fase 7: Mantenimiento y Evolución</span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-tertiary font-label-caps text-[10px]">EL 70% DE LA VIDA DEL SOFTWARE</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              El software nunca se "termina": se monitorean errores en tiempo real, se aplican parches de seguridad ante nuevas amenazas y se agregan las funcionalidades que el mercado exige día con día.
+            </p>
+</div>
+</div>
+<div class="flex flex-col gap-1 p-space-sm rounded bg-surface-container shrink-0 w-full sm:w-auto">
+<span class="font-label-code text-label-code text-tertiary">Actividades fijas:</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• Soporte técnico N1/N2/N3</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• Actualizaciones de librerías</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• Copias de seguridad (Backups)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: LOS 6 MODELOS DE DESARROLLO (EN ORDEN ESTRICTO) -->
+<section class="w-full max-w-[1440px] mx-auto px-margin py-space-xl flex flex-col gap-space-xl">
+<div class="flex flex-col gap-space-xs border-b border-surface-container-highest pb-space-md">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest font-bold">Taxonomía Metodológica de la Industria</span>
+<h2 class="font-headline-lg text-display-hero-mobile text-on-surface">Los 6 Modelos de Desarrollo de Software</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+        Cada proyecto tiene una naturaleza única. A continuación analizamos en detalle los 6 paradigmas consagrados por la ingeniería mundial, desde la rigidez matemática hasta la agilidad extrema.
+      </p>
+</div>
+<!-- MODELO 1: CASCADA (WATERFALL) -->
+<article class="rounded-xl bg-surface-container p-space-lg shadow-xl flex flex-col gap-space-lg" id="cascada">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm border-l-4 border-[#2563EB] pl-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-0.5 rounded bg-primary-container/20 text-[#93ccff] font-label-caps text-label-caps font-bold">MODELO 01 // SECUENCIAL CLÁSICO</span>
+<span class="text-on-surface-variant font-label-code text-[12px]">• W. Royce (1970)</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Modelo en Cascada (Waterfall)</h3>
+</div>
+<span class="px-space-md py-1 rounded-full bg-surface-container-high text-[#93ccff] font-label-code text-label-code">
+          Rigidez: Alta • Flexibilidad: Baja
+        </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+<strong class="text-primary font-semibold">Descripción:</strong> Metodología lineal y estrictamente secuencial donde cada fase debe completarse al 100% y ser firmada documentalmente antes de poder iniciar la siguiente etapa. No se puede avanzar si el peldaño anterior no concluyó.
+      </p>
+<!-- Diagrama SVG Específico: Cascada Escalonada Real -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between text-on-surface-variant font-label-code text-[12px]">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-primary">waterfall_chart</span> Flujo Descendente Irreversible</span>
+<span>SIN RETORNO DE ETAPA</span>
+</div>
+<div class="w-full overflow-x-auto py-space-sm">
+<svg class="w-full min-w-[700px] h-auto" viewbox="0 0 850 240" xmlns="http://www.w3.org/2000/svg">
+<!-- Step 1: Requisitos -->
+<g transform="translate(20, 20)">
+<rect fill="#1e293b" height="45" rx="6" stroke="#3198dc" stroke-width="1.5" width="150"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle" x="75" y="27">1. Requisitos</text>
+</g>
+<path d="M 95 65 L 95 90 L 160 90" fill="none" marker-end="url(#arrow-blue)" stroke="#3198dc" stroke-width="2"></path>
+<!-- Step 2: Diseño -->
+<g transform="translate(170, 65)">
+<rect fill="#1e293b" height="45" rx="6" stroke="#3198dc" stroke-width="1.5" width="150"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle" x="75" y="27">2. Diseño</text>
+</g>
+<path d="M 245 110 L 245 135 L 310 135" fill="none" stroke="#3198dc" stroke-width="2"></path>
+<!-- Step 3: Implementación -->
+<g transform="translate(320, 110)">
+<rect fill="#1e293b" height="45" rx="6" stroke="#3198dc" stroke-width="1.5" width="160"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle" x="80" y="27">3. Implementación</text>
+</g>
+<path d="M 400 155 L 400 180 L 465 180" fill="none" stroke="#3198dc" stroke-width="2"></path>
+<!-- Step 4: Verificación -->
+<g transform="translate(480, 155)">
+<rect fill="#1e293b" height="45" rx="6" stroke="#3198dc" stroke-width="1.5" width="160"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle" x="80" y="27">4. Verificación QA</text>
+</g>
+<path d="M 560 200 L 560 215 L 625 215" fill="none" stroke="#3198dc" stroke-width="2"></path>
+<!-- Step 5: Mantenimiento -->
+<g transform="translate(640, 190)">
+<rect fill="#1e293b" height="45" rx="6" stroke="#3198dc" stroke-width="1.5" width="170"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="13" font-weight="600" text-anchor="middle" x="85" y="27">5. Mantenimiento</text>
+</g>
+<!-- Irreversible Warning Annotation -->
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="425" y="45">
+              ⚠ Un error descubierto en la etapa 4 exige reiniciar todo el ciclo formal
+            </text>
+</svg>
+</div>
+</div>
+<!-- Bento Breakdown: Características, Casos, Ventajas y Desventajas -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold">Características</span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1 list-disc list-inside">
+<li>Estructura fija y formal sin solapamientos.</li>
+<li>Documentación contractual exhaustiva por cada hito.</li>
+<li>El usuario solo ve la aplicación al final del cronograma.</li>
+</ul>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary uppercase font-bold">Proyectos Ideales</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Sistemas donde los requisitos están grabados en piedra y un fallo físico es letal:
+          </p>
+<span class="font-body-sm text-[12px] text-on-surface bg-surface-container p-1 rounded font-mono">
+            Ej: Firmware de marcapasos cardíacos, sistemas de recaudación tributaria estatal o sondas espaciales.
+          </span>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary-fixed font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> Ventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✓ Control gerencial absoluto del presupuesto y fechas fijas.</li>
+<li>✓ Fácil de entender para directivos tradicionales.</li>
+<li>✓ Documentación tan completa que facilita el relevo de desarrolladores.</li>
+</ul>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_down</span> Desventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✕ Cero tolerancia a cambios de opinión del cliente.</li>
+<li>✕ El software ejecutable se entrega demasiado tarde.</li>
+<li>✕ Si los requisitos iniciales tenían una falla, el proyecto fracasa por completo.</li>
+</ul>
+</div>
+</div>
+</article>
+<!-- MODELO 2: MODELO EN V -->
+<article class="rounded-xl bg-surface-container p-space-lg shadow-xl flex flex-col gap-space-lg" id="modelo-v">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm border-l-4 border-[#6366F1] pl-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-0.5 rounded bg-secondary-container/30 text-secondary font-label-caps text-label-caps font-bold">MODELO 02 // VERIFICACIÓN Y VALIDACIÓN</span>
+<span class="text-on-surface-variant font-label-code text-[12px]">• Estándar Alemán V-Modell</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Modelo en V (V-Model)</h3>
+</div>
+<span class="px-space-md py-1 rounded-full bg-surface-container-high text-secondary font-label-code text-label-code">
+          Precisión: Extrema • Pruebas en Paralelo
+        </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+<strong class="text-secondary font-semibold">Descripción:</strong> Evolución rigurosa de la cascada que resuelve el problema de las pruebas tardías. Su filosofía fundamental postula que <span class="italic">por cada fase de diseño en el brazo izquierdo descendente, se diseña inmediatamente su prueba correspondiente en el brazo derecho ascendente</span>.
+      </p>
+<!-- Diagrama SVG Específico: V-Model Symmetrical Geometry -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between text-on-surface-variant font-label-code text-[12px]">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">alt_route</span> Correspondencia Biunívoca Verificación // Validación</span>
+<span class="text-secondary">NIVELES SIMÉTRICOS</span>
+</div>
+<div class="w-full overflow-x-auto py-space-sm">
+<svg class="w-full min-w-[750px] h-auto" viewbox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+<!-- Left Arm: Descomposición / Verificación -->
+<!-- 1. Requisitos de Usuario -->
+<rect fill="#171f33" height="44" rx="6" stroke="#c0c1ff" stroke-width="1.5" width="220" x="40" y="30"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="150" y="57">Requisitos de Usuario</text>
+<!-- 2. Diseño del Sistema -->
+<rect fill="#171f33" height="44" rx="6" stroke="#c0c1ff" stroke-width="1.5" width="200" x="100" y="95"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="200" y="122">Diseño del Sistema</text>
+<!-- 3. Diseño Arquitectónico -->
+<rect fill="#171f33" height="44" rx="6" stroke="#c0c1ff" stroke-width="1.5" width="200" x="160" y="160"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="260" y="187">Diseño de Arquitectura</text>
+<!-- 4. Diseño de Módulos -->
+<rect fill="#171f33" height="44" rx="6" stroke="#c0c1ff" stroke-width="1.5" width="190" x="220" y="225"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="315" y="252">Diseño de Módulos</text>
+<!-- Vertex: Codificación -->
+<rect fill="#3131c0" height="40" rx="8" stroke="#c0c1ff" stroke-width="2" width="180" x="360" y="275"></rect>
+<text fill="#ffffff" font-family="Plus Jakarta Sans" font-size="13" font-weight="700" text-anchor="middle" x="450" y="300">CODIFICACIÓN</text>
+<!-- Right Arm: Integración / Validación -->
+<!-- 4' Pruebas Unitarias -->
+<rect fill="#171f33" height="44" rx="6" stroke="#c0c1ff" stroke-width="1.5" width="190" x="490" y="225"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="585" y="252">Pruebas Unitarias</text>
+<!-- 3' Pruebas de Integración -->
+<rect fill="#171f33" height="44" rx="6" stroke="#c0c1ff" stroke-width="1.5" width="200" x="540" y="160"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="640" y="187">Pruebas de Integración</text>
+<!-- 2' Pruebas de Sistema -->
+<rect fill="#171f33" height="44" rx="6" stroke="#c0c1ff" stroke-width="1.5" width="200" x="600" y="95"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="700" y="122">Pruebas de Sistema</text>
+<!-- 1' Pruebas de Aceptación (UAT) -->
+<rect fill="#171f33" height="44" rx="6" stroke="#c0c1ff" stroke-width="1.5" width="220" x="640" y="30"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="600" text-anchor="middle" x="750" y="57">Pruebas de Aceptación (UAT)</text>
+<!-- Horizontal Correlation Dashed Lines -->
+<line opacity="0.6" stroke="#c0c1ff" stroke-dasharray="4 4" stroke-width="1.5" x1="260" x2="640" y1="52" y2="52"></line>
+<line opacity="0.6" stroke="#c0c1ff" stroke-dasharray="4 4" stroke-width="1.5" x1="300" x2="600" y1="117" y2="117"></line>
+<line opacity="0.6" stroke="#c0c1ff" stroke-dasharray="4 4" stroke-width="1.5" x1="360" x2="540" y1="182" y2="182"></line>
+<line opacity="0.6" stroke="#c0c1ff" stroke-dasharray="4 4" stroke-width="1.5" x1="410" x2="490" y1="247" y2="247"></line>
+<text fill="#bfc7d2" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="450" y="112">Validación Cruzada Temprana</text>
+</svg>
+</div>
+</div>
+<!-- Bento Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-secondary uppercase font-bold">Características</span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1 list-disc list-inside">
+<li>Plan de pruebas creado al mismo tiempo que la especificación técnica.</li>
+<li>Trazabilidad matemática entre requisito y caso de prueba.</li>
+<li>Verifica antes de codificar (¿Construimos bien la cosa?) y valida después (¿Construimos la cosa correcta?).</li>
+</ul>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary uppercase font-bold">Proyectos Ideales</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Sistemas donde la integridad física de personas depende del código:
+          </p>
+<span class="font-body-sm text-[12px] text-on-surface bg-surface-container p-1 rounded font-mono">
+            Ej: Computadoras de frenos ABS en automoción, control de tráfico aéreo y sistemas balísticos de defensa.
+          </span>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary-fixed font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> Ventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✓ Detección precoz de defectos conceptuales.</li>
+<li>✓ Máxima cobertura de pruebas estandarizadas.</li>
+<li>✓ Tasa de defectos residuales en producción casi nula.</li>
+</ul>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_down</span> Desventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✕ Poca agilidad: no admite cambios bruscos en el mercado.</li>
+<li>✕ No contempla prototipos rápidos para ver la reacción de usuarios.</li>
+<li>✕ Alto costo de documentación y mantenimiento de planes de prueba.</li>
+</ul>
+</div>
+</div>
+</article>
+<!-- MODELO 3: MODELO INCREMENTAL -->
+<article class="rounded-xl bg-surface-container p-space-lg shadow-xl flex flex-col gap-space-lg" id="incremental">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm border-l-4 border-[#10B981] pl-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-caps text-label-caps font-bold">MODELO 03 // ENTREGAS ESCALONADAS</span>
+<span class="text-on-surface-variant font-label-code text-[12px]">• Mills &amp; Basili</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Modelo Incremental</h3>
+</div>
+<span class="px-space-md py-1 rounded-full bg-surface-container-high text-tertiary font-label-code text-label-code">
+          Retorno Temprano • Modularidad
+        </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+<strong class="text-tertiary font-semibold">Descripción:</strong> En lugar de intentar construir la catedral completa de una sola vez, este modelo descompone el software en módulos funcionales independientes. Se entrega primero el <strong class="text-on-surface">núcleo básico operativo</strong> y luego se agregan incrementos funcionales uno encima de otro.
+      </p>
+<!-- Diagrama SVG Específico: Capas Acumulativas Secuenciales -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between text-on-surface-variant font-label-code text-[12px]">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary">layers</span> Capas Progresivas de Valor Añadido</span>
+<span class="text-tertiary">VALOR OPERATIVO DESDE EL DÍA 1</span>
+</div>
+<div class="w-full overflow-x-auto py-space-sm">
+<svg class="w-full min-w-[700px] h-auto" viewbox="0 0 850 200" xmlns="http://www.w3.org/2000/svg">
+<!-- Global Architecture Foundation -->
+<rect fill="#131b2e" height="40" rx="6" stroke="#3f4850" stroke-width="1.5" width="770" x="40" y="140"></rect>
+<text fill="#93ccff" font-family="JetBrains Mono" font-size="12" text-anchor="middle" x="425" y="165">ARQUITECTURA BASE COMPARTIDA Y BASE DE DATOS GLOBAL</text>
+<!-- Incremento 1: Core Base -->
+<g transform="translate(60, 40)">
+<rect fill="#171f33" height="90" rx="8" stroke="#00a572" stroke-width="2" width="210"></rect>
+<text fill="#4edea3" font-family="Plus Jakarta Sans" font-size="14" font-weight="700" text-anchor="middle" x="105" y="30">INCREMENTO 1</text>
+<text fill="#dae2fd" font-family="Inter" font-size="12" text-anchor="middle" x="105" y="52">Catálogo Básico &amp; Pagos</text>
+<rect fill="#00311f" height="18" rx="4" width="150" x="30" y="65"></rect>
+<text fill="#6ffbbe" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="105" y="78">✓ ¡LANZADO A USUARIOS!</text>
+</g>
+<!-- Arrow 1 to 2 -->
+<path d="M 280 85 L 310 85" stroke="#4edea3" stroke-dasharray="2 2" stroke-width="3"></path>
+<polygon fill="#4edea3" points="315,85 307,80 307,90"></polygon>
+<!-- Incremento 2: Módulo 2 -->
+<g transform="translate(325, 40)">
+<rect fill="#171f33" height="90" rx="8" stroke="#00a572" stroke-width="2" width="220"></rect>
+<text fill="#4edea3" font-family="Plus Jakarta Sans" font-size="14" font-weight="700" text-anchor="middle" x="110" y="30">INCREMENTO 2</text>
+<text fill="#dae2fd" font-family="Inter" font-size="12" text-anchor="middle" x="110" y="52">+ Envíos y Notificaciones Push</text>
+<rect fill="#00311f" height="18" rx="4" width="150" x="35" y="65"></rect>
+<text fill="#6ffbbe" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="110" y="78">✓ ACTUALIZACIÓN EN VIVO</text>
+</g>
+<!-- Arrow 2 to 3 -->
+<path d="M 555 85 L 585 85" stroke="#4edea3" stroke-dasharray="2 2" stroke-width="3"></path>
+<polygon fill="#4edea3" points="590,85 582,80 582,90"></polygon>
+<!-- Incremento N: Sistema Completo -->
+<g transform="translate(600, 40)">
+<rect fill="#171f33" height="90" rx="8" stroke="#00a572" stroke-width="2" width="200"></rect>
+<text fill="#4edea3" font-family="Plus Jakarta Sans" font-size="14" font-weight="700" text-anchor="middle" x="100" y="30">INCREMENTO 3 ... N</text>
+<text fill="#dae2fd" font-family="Inter" font-size="12" text-anchor="middle" x="100" y="52">+ Reseñas &amp; Puntos Lealtad</text>
+<rect fill="#00311f" height="18" rx="4" width="150" x="25" y="65"></rect>
+<text fill="#6ffbbe" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="100" y="78">★ PLATAFORMA PLENA</text>
+</g>
+</svg>
+</div>
+</div>
+<!-- Bento Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary uppercase font-bold">Características</span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1 list-disc list-inside">
+<li>Cada incremento pasa por requisitos, diseño, código y pruebas.</li>
+<li>Priorización de módulos por impacto financiero en el negocio.</li>
+<li>Permite generar ingresos antes de terminar el 100% del software.</li>
+</ul>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary uppercase font-bold">Proyectos Ideales</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Plataformas de consumo donde la rapidez comercial es vital:
+          </p>
+<span class="font-body-sm text-[12px] text-on-surface bg-surface-container p-1 rounded font-mono">
+            Ej: Tienda en línea (MVP compra por transferencia -&gt; luego pagos con tarjeta -&gt; luego recomendaciones con IA).
+          </span>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary-fixed font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> Ventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✓ Retorno de inversión (ROI) sumamente acelerado.</li>
+<li>✓ El cliente aprende del uso real antes de financiar nuevos módulos.</li>
+<li>✓ Menor riesgo de fracaso catastrófico.</li>
+</ul>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_down</span> Desventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✕ Requiere una arquitectura inicial impecable para no quebrar lo viejo.</li>
+<li>✕ Riesgo de retrabajo al integrar nuevos módulos no previstos.</li>
+<li>✕ Costo total acumulado suele ser mayor que en una sola cascada.</li>
+</ul>
+</div>
+</div>
+</article>
+<!-- MODELO 4: MODELO ESPIRAL (BOEHM) -->
+<article class="rounded-xl bg-surface-container p-space-lg shadow-xl flex flex-col gap-space-lg" id="espiral">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm border-l-4 border-[#F59E0B] pl-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-0.5 rounded bg-surface-container-highest text-[#F59E0B] font-label-caps text-label-caps font-bold">MODELO 04 // GESTIÓN DE RIESGOS</span>
+<span class="text-on-surface-variant font-label-code text-[12px]">• Barry Boehm (1986)</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Modelo Espiral (Spiral Model)</h3>
+</div>
+<span class="px-space-md py-1 rounded-full bg-surface-container-high text-[#F59E0B] font-label-code text-label-code">
+          Mitigación de Riesgos • Prototipado
+        </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+<strong class="text-[#F59E0B] font-semibold">Descripción:</strong> Modelo iterativo e impulsado fundamentalmente por la <span class="italic">evaluación de riesgos</span>. En lugar de avanzar a ciegas, cada vuelta a la espiral analiza qué puede salir mal, construye prototipos de laboratorio para validar hipótesis y planifica el siguiente paso solo si el riesgo es manejable.
+      </p>
+<!-- Diagrama SVG Específico: 4 Cuadrantes de Boehm -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between text-on-surface-variant font-label-code text-[12px]">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-[#F59E0B]">progress_activity</span> Espiral de 4 Cuadrantes Concéntricos</span>
+<span class="text-[#F59E0B]">RADIO = COSTO ACUMULADO // ÁNGULO = PROGRESO</span>
+</div>
+<div class="w-full overflow-x-auto py-space-sm">
+<svg class="w-full min-w-[700px] h-auto" viewbox="0 0 850 340" xmlns="http://www.w3.org/2000/svg">
+<!-- Coordinate Axes -->
+<line stroke="#3f4850" stroke-width="2" x1="425" x2="425" y1="20" y2="320"></line>
+<line stroke="#3f4850" stroke-width="2" x1="40" x2="810" y1="170" y2="170"></line>
+<!-- Quadrant Labels -->
+<!-- Q1: Top Left -->
+<rect fill="#171f33" height="40" rx="4" width="340" x="60" y="30"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="700" x="75" y="54">1. DETERMINAR OBJETIVOS Y REQUISITOS</text>
+<!-- Q2: Top Right -->
+<rect fill="#171f33" height="40" rx="4" width="340" x="450" y="30"></rect>
+<text fill="#F59E0B" font-family="Plus Jakarta Sans" font-size="12" font-weight="700" x="465" y="54">2. IDENTIFICAR Y RESOLVER RIESGOS (PROTOTIPOS)</text>
+<!-- Q3: Bottom Right -->
+<rect fill="#171f33" height="40" rx="4" width="340" x="450" y="270"></rect>
+<text fill="#4edea3" font-family="Plus Jakarta Sans" font-size="12" font-weight="700" x="465" y="294">3. DESARROLLAR Y VERIFICAR EL SOFTWARE</text>
+<!-- Q4: Bottom Left -->
+<rect fill="#171f33" height="40" rx="4" width="340" x="60" y="270"></rect>
+<text fill="#93ccff" font-family="Plus Jakarta Sans" font-size="12" font-weight="700" x="75" y="294">4. PLANIFICAR LA SIGUIENTE VUELTA / FASE</text>
+<!-- Spiral Curve Simulation with increasing radius -->
+<path d="M 425 170
+                     C 425 150, 460 150, 460 170
+                     C 460 200, 390 200, 390 170
+                     C 390 120, 500 120, 500 170
+                     C 500 230, 350 230, 350 170
+                     C 350 90, 550 90, 550 170
+                     C 550 260, 300 260, 300 170
+                     C 300 60, 600 60, 600 170" fill="none" stroke="#F59E0B" stroke-linecap="round" stroke-width="3"></path>
+<!-- Spiral Points / Milestones -->
+<circle cx="460" cy="150" fill="#F59E0B" r="5"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="10" x="475" y="145">Prototipo 1</text>
+<circle cx="500" cy="120" fill="#F59E0B" r="6"></circle>
+<text fill="#dae2fd" font-family="JetBrains Mono" font-size="10" x="515" y="115">Prototipo Operativo</text>
+<circle cx="550" cy="90" fill="#F59E0B" r="7"></circle>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="10" x="565" y="85">Lanzamiento Comercial</text>
+</svg>
+</div>
+</div>
+<!-- Bento Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-[#F59E0B] uppercase font-bold">Los 4 Cuadrantes</span>
+<ol class="font-body-sm text-body-sm text-on-surface-variant space-y-1 list-decimal list-inside">
+<li>Fijar metas y límites presupuestarios.</li>
+<li>Análisis de riesgos y prototipos de mitigación.</li>
+<li>Ingeniería tradicional y pruebas del producto.</li>
+<li>Revisión por stakeholders y plan del próximo ciclo.</li>
+</ol>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary uppercase font-bold">Proyectos Ideales</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Mega-proyectos tecnológicos con incertidumbres inexploradas:
+          </p>
+<span class="font-body-sm text-[12px] text-on-surface bg-surface-container p-1 rounded font-mono">
+            Ej: Videojuego masivo con motor gráfico propio, nuevos algoritmos de inteligencia artificial autónoma o sistemas espaciales de la NASA.
+          </span>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary-fixed font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> Ventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✓ Ningún otro modelo protege mejor contra catástrofes financieras.</li>
+<li>✓ Descubre escollos de hardware o rendimiento en semanas, no años.</li>
+<li>✓ Muy adaptable al aprendizaje paulatino del equipo.</li>
+</ul>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_down</span> Desventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✕ Requiere consultores de riesgos altamente cotizados.</li>
+<li>✕ No tiene sentido para proyectos pequeños o medianos cotidianos.</li>
+<li>✕ El fin del proyecto puede postergarse indefinidamente si se sobreanaliza.</li>
+</ul>
+</div>
+</div>
+</article>
+<!-- MODELO 5: SCRUM (MODELOS ÁGILES) -->
+<article class="rounded-xl bg-surface-container p-space-lg shadow-xl flex flex-col gap-space-lg" id="scrum">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm border-l-4 border-[#06B6D4] pl-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-0.5 rounded bg-primary-container/30 text-primary font-label-caps text-label-caps font-bold">MODELO 05 // MARCO ÁGIL COLABORATIVO</span>
+<span class="text-on-surface-variant font-label-code text-[12px]">• Sutherland &amp; Schwaber</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Metodología Ágil: Scrum</h3>
+</div>
+<span class="px-space-md py-1 rounded-full bg-surface-container-high text-primary font-label-code text-label-code">
+          Sprints (1-4 sem) • Adaptabilidad Máxima
+        </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+<strong class="text-primary font-semibold">Descripción:</strong> Marco de trabajo ágil e interactivo centrado en personas y valor continuo. Divide el proyecto en ciclos ultracortos llamados <strong class="text-on-surface">Sprints</strong> (típicamente de 2 semanas). Al final de cada Sprint, el equipo entrega obligatoriamente un software que funciona y puede ser usado de inmediato por el cliente.
+      </p>
+<!-- Diagrama SVG Específico: Flujo de Sprint Scrum -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between text-on-surface-variant font-label-code text-[12px]">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-primary">sync</span> El Bucle del Sprint</span>
+<span class="text-primary">CICLOS DE 2 A 4 SEMANAS CON DEMO OBLIGATORIA</span>
+</div>
+<div class="w-full overflow-x-auto py-space-sm">
+<svg class="w-full min-w-[760px] h-auto" viewbox="0 0 920 220" xmlns="http://www.w3.org/2000/svg">
+<!-- 1. Product Backlog -->
+<g transform="translate(20, 30)">
+<rect fill="#171f33" height="150" rx="8" stroke="#3198dc" stroke-width="1.5" width="140"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="12" font-weight="700" text-anchor="middle" x="70" y="30">Product Backlog</text>
+<line stroke="#3f4850" x1="20" x2="120" y1="45" y2="45"></line>
+<!-- Pile of tasks -->
+<rect fill="#3198dc" height="12" opacity="0.8" rx="2" width="90" x="25" y="60"></rect>
+<rect fill="#3198dc" height="12" opacity="0.6" rx="2" width="90" x="25" y="80"></rect>
+<rect fill="#3198dc" height="12" opacity="0.4" rx="2" width="90" x="25" y="100"></rect>
+<rect fill="#3198dc" height="12" opacity="0.2" rx="2" width="90" x="25" y="120"></rect>
+<text fill="#bfc7d2" font-family="Inter" font-size="10" text-anchor="middle" x="70" y="160">Priorizado por PO</text>
+</g>
+<!-- Arrow to Sprint Planning -->
+<polygon fill="#3198dc" points="190,105 175,100 175,110"></polygon>
+<!-- 2. Sprint Backlog & Planning -->
+<g transform="translate(205, 45)">
+<rect fill="#171f33" height="120" rx="6" stroke="#3198dc" stroke-width="1.5" width="130"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="11" font-weight="700" text-anchor="middle" x="65" y="30">Sprint Backlog</text>
+<rect fill="#4edea3" height="12" rx="2" width="90" x="20" y="50"></rect>
+<rect fill="#4edea3" height="12" rx="2" width="90" x="20" y="70"></rect>
+<text fill="#4edea3" font-family="Inter" font-size="10" text-anchor="middle" x="65" y="105">Compromiso</text>
+</g>
+<!-- Main Sprint Loop (Large Circle in middle) -->
+<g transform="translate(420, 105)">
+<!-- Circle representing the Sprint -->
+<circle cx="0" cy="0" fill="none" r="65" stroke="#3198dc" stroke-dasharray="350" stroke-dashoffset="60" stroke-width="4"></circle>
+<!-- Circular Arrow Head -->
+<polygon fill="#3198dc" points="50,-40 65,-45 55,-25"></polygon>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="14" font-weight="700" text-anchor="middle" x="0" y="-10">SPRINT</text>
+<text fill="#bfc7d2" font-family="Inter" font-size="11" text-anchor="middle" x="0" y="10">1 a 4 semanas</text>
+<!-- Daily Scrum mini loop inside top -->
+<circle cx="0" cy="-75" fill="#171f33" r="22" stroke="#4edea3" stroke-width="2"></circle>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle" x="0" y="-72">DAILY 24h</text>
+</g>
+<!-- Arrow from Sprint to Review & Increment -->
+<polygon fill="#3198dc" points="540,105 525,100 525,110"></polygon>
+<!-- 3. Sprint Review & Retro -->
+<g transform="translate(555, 45)">
+<rect fill="#171f33" height="120" rx="6" stroke="#c0c1ff" stroke-width="1.5" width="140"></rect>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="11" font-weight="700" text-anchor="middle" x="70" y="30">Sprint Review</text>
+<text fill="#bfc7d2" font-family="Inter" font-size="10" text-anchor="middle" x="70" y="50">Demostración al cliente</text>
+<line stroke="#3f4850" x1="15" x2="125" y1="65" y2="65"></line>
+<text fill="#c0c1ff" font-family="Plus Jakarta Sans" font-size="11" font-weight="700" text-anchor="middle" x="70" y="85">Retrospectiva</text>
+<text fill="#bfc7d2" font-family="Inter" font-size="10" text-anchor="middle" x="70" y="105">Mejora del equipo</text>
+</g>
+<!-- Arrow to final output -->
+<polygon fill="#4edea3" points="725,105 710,100 710,110"></polygon>
+<!-- 4. Potentially Shippable Increment -->
+<g transform="translate(740, 30)">
+<rect fill="#00311f" height="150" rx="8" stroke="#00a572" stroke-width="2" width="150"></rect>
+<circle cx="75" cy="50" fill="#00a572" r="22"></circle>
+<text fill="#00311f" font-family="Material Symbols Outlined" font-size="20" text-anchor="middle" x="75" y="56">rocket_launch</text>
+<text fill="#6ffbbe" font-family="Plus Jakarta Sans" font-size="12" font-weight="700" text-anchor="middle" x="75" y="95">INCREMENTO</text>
+<text fill="#dae2fd" font-family="Inter" font-size="11" text-anchor="middle" x="75" y="115">Potencialmente</text>
+<text fill="#dae2fd" font-family="Inter" font-size="11" text-anchor="middle" x="75" y="130">Desplegable</text>
+</g>
+</svg>
+</div>
+</div>
+<!-- Bento Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold">Ritos y Roles Clave</span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>• <strong class="text-on-surface">Product Owner:</strong> Dueño de la visión de negocio.</li>
+<li>• <strong class="text-on-surface">Scrum Master:</strong> Facilita y elimina impedimentos.</li>
+<li>• <strong class="text-on-surface">Daily Standup:</strong> Sincronización diaria de 15 minutos.</li>
+</ul>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary uppercase font-bold">Proyectos Ideales</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Entornos altamente dinámicos donde el usuario final cambia de preferencias velozmente:
+          </p>
+<span class="font-body-sm text-[12px] text-on-surface bg-surface-container p-1 rounded font-mono">
+            Ej: Aplicaciones móviles como Spotify, Uber o Instagram, plataformas SaaS B2B y startups en fase de validación.
+          </span>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary-fixed font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> Ventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✓ Máxima adaptabilidad a cambios súbitos de mercado.</li>
+<li>✓ El cliente ve progresos tangibles cada dos semanas.</li>
+<li>✓ Fomenta equipos autónomos, motivados y resolutivos.</li>
+</ul>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_down</span> Desventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✕ Alcance y costo final inciertos si no hay buen Product Owner.</li>
+<li>✕ Requiere compromiso y disciplina rigurosa de todo el equipo.</li>
+<li>✕ La documentación técnica suele quedar en segundo plano.</li>
+</ul>
+</div>
+</div>
+</article>
+<!-- MODELO 6: DEVOPS -->
+<article class="rounded-xl bg-surface-container p-space-lg shadow-xl flex flex-col gap-space-lg" id="devops">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm border-l-4 border-[#A855F7] pl-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-0.5 rounded bg-secondary-container/30 text-secondary font-label-caps text-label-caps font-bold">MODELO 06 // INTEGRACIÓN Y ENTREGA CONTINUA</span>
+<span class="text-on-surface-variant font-label-code text-[12px]">• Cultura Moderna Cloud-Native</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">DevOps (Desarrollo + Operaciones)</h3>
+</div>
+<span class="px-space-md py-1 rounded-full bg-surface-container-high text-secondary font-label-code text-label-code">
+          Despliegues Automáticos • Bucle Infinito
+        </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+<strong class="text-secondary font-semibold">Descripción:</strong> No es solo un proceso, sino una unión cultural y de ingeniería que elimina las barreras tradicionales entre quienes programan el software (<strong class="text-primary">Dev</strong>) y quienes mantienen los servidores (<strong class="text-tertiary">Ops</strong>). Mediante pipelines automáticos de CI/CD, permite lanzar mejoras a producción varias veces por día.
+      </p>
+<!-- Diagrama SVG Específico: Lemniscata (Lazo de Infinito 8) -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between text-on-surface-variant font-label-code text-[12px]">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">all_inclusive</span> Lemniscata de Ciclo Perpetuo CI/CD</span>
+<span class="text-secondary">DESDE EL COMMIT HASTA LA MONITORIZACIÓN EN MINUTOS</span>
+</div>
+<div class="w-full overflow-x-auto py-space-sm">
+<svg class="w-full min-w-[750px] h-auto" viewbox="0 0 900 280" xmlns="http://www.w3.org/2000/svg">
+<!-- Background Infinity Track -->
+<path d="M 450 140
+                     C 350 40, 150 40, 150 140
+                     C 150 240, 350 240, 450 140
+                     C 550 40, 750 40, 750 140
+                     C 750 240, 550 240, 450 140 Z" fill="none" stroke="#222a3d" stroke-linejoin="round" stroke-width="48"></path>
+<path d="M 450 140
+                     C 350 40, 150 40, 150 140
+                     C 150 240, 350 240, 450 140
+                     C 550 40, 750 40, 750 140
+                     C 750 240, 550 240, 450 140 Z" fill="none" stroke="#3198dc" stroke-dasharray="8 6" stroke-width="4"></path>
+<!-- Center Nexus Badge -->
+<circle cx="450" cy="140" fill="#171f33" r="28" stroke="#c0c1ff" stroke-width="2"></circle>
+<text fill="#c0c1ff" font-family="JetBrains Mono" font-size="11" font-weight="bold" text-anchor="middle" x="450" y="145">CI/CD</text>
+<!-- LEFT WING: DEV (Plan, Code, Build, Test) -->
+<!-- 1. Plan -->
+<circle cx="210" cy="70" fill="#171f33" r="18" stroke="#3198dc" stroke-width="2"></circle>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="10" font-weight="bold" text-anchor="middle" x="210" y="74">Plan</text>
+<!-- 2. Code -->
+<circle cx="130" cy="140" fill="#171f33" r="18" stroke="#3198dc" stroke-width="2"></circle>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="10" font-weight="bold" text-anchor="middle" x="130" y="144">Code</text>
+<!-- 3. Build -->
+<circle cx="210" cy="210" fill="#171f33" r="18" stroke="#3198dc" stroke-width="2"></circle>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="10" font-weight="bold" text-anchor="middle" x="210" y="214">Build</text>
+<!-- 4. Test -->
+<circle cx="340" cy="190" fill="#171f33" r="18" stroke="#3198dc" stroke-width="2"></circle>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="10" font-weight="bold" text-anchor="middle" x="340" y="194">Test</text>
+<!-- Dev Title Badge -->
+<text fill="#93ccff" font-family="Plus Jakarta Sans" font-size="16" font-weight="800" text-anchor="middle" x="230" y="145">DEV</text>
+<!-- RIGHT WING: OPS (Release, Deploy, Operate, Monitor) -->
+<!-- 5. Release -->
+<circle cx="560" cy="90" fill="#171f33" r="18" stroke="#4edea3" stroke-width="2"></circle>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="9" font-weight="bold" text-anchor="middle" x="560" y="94">Release</text>
+<!-- 6. Deploy -->
+<circle cx="690" cy="70" fill="#171f33" r="18" stroke="#4edea3" stroke-width="2"></circle>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="9" font-weight="bold" text-anchor="middle" x="690" y="74">Deploy</text>
+<!-- 7. Operate -->
+<circle cx="770" cy="140" fill="#171f33" r="18" stroke="#4edea3" stroke-width="2"></circle>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="9" font-weight="bold" text-anchor="middle" x="770" y="144">Operate</text>
+<!-- 8. Monitor -->
+<circle cx="690" cy="210" fill="#171f33" r="18" stroke="#4edea3" stroke-width="2"></circle>
+<text fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="9" font-weight="bold" text-anchor="middle" x="690" y="214">Monitor</text>
+<!-- Ops Title Badge -->
+<text fill="#4edea3" font-family="Plus Jakarta Sans" font-size="16" font-weight="800" text-anchor="middle" x="670" y="145">OPS</text>
+</svg>
+</div>
+</div>
+<!-- Bento Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-secondary uppercase font-bold">Pilares Tecnológicos</span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>• Automatización total con Pipelines CI/CD (GitHub Actions, GitLab).</li>
+<li>• Infraestructura como Código (Terraform, Docker, Kubernetes).</li>
+<li>• Telemetría y alertas tempranas (Prometheus, Datadog).</li>
+</ul>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary uppercase font-bold">Proyectos Ideales</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Sistemas web de escala masiva con millones de usuarios concurrentes:
+          </p>
+<span class="font-body-sm text-[12px] text-on-surface bg-surface-container p-1 rounded font-mono">
+            Ej: Netflix, YouTube, Stripe, Amazon o cualquier banco con transacciones globales ininterrumpidas (99.999% uptime).
+          </span>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary-fixed font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> Ventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✓ De la idea al servidor en minutos en lugar de semanas.</li>
+<li>✓ Detección y solución inmediata de errores con auto-rollback.</li>
+<li>✓ Cultura de responsabilidad compartida sin culpar a otros departamentos.</li>
+</ul>
+</div>
+<div class="rounded-lg bg-surface-container-high p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">thumb_down</span> Desventajas
+          </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1">
+<li>✕ Curva de aprendizaje técnica sumamente pronunciada.</li>
+<li>✕ Alto costo inicial de licencias e infraestructura en la nube.</li>
+<li>✕ Requiere una cultura empresarial de confianza y madurez.</li>
+</ul>
+</div>
+</div>
+</article>
+</section>
+<!-- SECTION 4: TABLA COMPARATIVA INTERACTIVA Y COMPLETA -->
+<section class="w-full max-w-[1440px] mx-auto px-margin py-space-xl flex flex-col gap-space-lg" id="comparativa">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="material-symbols-outlined text-[20px]">table_chart</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider font-bold">Matriz Multicriterio</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Tabla Comparativa Integral de los 6 Modelos</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+        Evalúa de un vistazo las características críticas de gobernanza, riesgo y ritmo de entrega para tomar decisiones informadas de ingeniería.
+      </p>
+</div>
+<!-- Comparative Table Wrapper -->
+<div class="w-full overflow-hidden rounded-xl bg-surface-container shadow-xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[950px]">
+<thead>
+<tr class="bg-surface-container-high border-b border-surface-container-highest text-on-surface">
+<th class="p-space-md font-label-caps text-label-caps tracking-wider uppercase">Modelo SDLC</th>
+<th class="p-space-md font-label-caps text-label-caps tracking-wider uppercase">Flexibilidad a Cambios</th>
+<th class="p-space-md font-label-caps text-label-caps tracking-wider uppercase">Costo Cambio Tardío</th>
+<th class="p-space-md font-label-caps text-label-caps tracking-wider uppercase">Primera Entrega</th>
+<th class="p-space-md font-label-caps text-label-caps tracking-wider uppercase">Documentación</th>
+<th class="p-space-md font-label-caps text-label-caps tracking-wider uppercase">Involucramiento Cliente</th>
+<th class="p-space-md font-label-caps text-label-caps tracking-wider uppercase">Nicho Recomendado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest/50 font-body-sm text-body-sm text-on-surface-variant">
+<!-- Row 1: Cascada -->
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="p-space-md font-headline-sm text-body-md font-semibold text-primary flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span> Cascada (Waterfall)
+              </td>
+<td class="p-space-md"><span class="px-2 py-0.5 rounded bg-error-container/40 text-error font-label-code text-[11px]">Baja</span></td>
+<td class="p-space-md text-error font-semibold">Muy Alto</td>
+<td class="p-space-md">Lenta (Al final)</td>
+<td class="p-space-md">Extenso y Formal</td>
+<td class="p-space-md">Solo inicio y entrega</td>
+<td class="p-space-md text-on-surface">Requisitos 100% fijos y contratos cerrados</td>
+</tr>
+<!-- Row 2: V-Model -->
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="p-space-md font-headline-sm text-body-md font-semibold text-secondary flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#6366F1]"></span> Modelo en V
+              </td>
+<td class="p-space-md"><span class="px-2 py-0.5 rounded bg-error-container/40 text-error font-label-code text-[11px]">Baja</span></td>
+<td class="p-space-md text-error font-semibold">Muy Alto</td>
+<td class="p-space-md">Lenta (Tras testing completo)</td>
+<td class="p-space-md">Muy Extenso (Casos prueba)</td>
+<td class="p-space-md">Hitos de verificación y UAT</td>
+<td class="p-space-md text-on-surface">Sistemas críticos de seguridad (médico, aéreo)</td>
+</tr>
+<!-- Row 3: Incremental -->
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="p-space-md font-headline-sm text-body-md font-semibold text-tertiary flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></span> Incremental
+              </td>
+<td class="p-space-md"><span class="px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-label-code text-[11px]">Media</span></td>
+<td class="p-space-md text-primary">Moderado</td>
+<td class="p-space-md text-tertiary font-semibold">Rápida (Core inicial)</td>
+<td class="p-space-md">Moderado</td>
+<td class="p-space-md">En cada versión funcional</td>
+<td class="p-space-md text-on-surface">E-commerce, portales con módulos evolutivos</td>
+</tr>
+<!-- Row 4: Espiral -->
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="p-space-md font-headline-sm text-body-md font-semibold text-[#F59E0B] flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B]"></span> Espiral
+              </td>
+<td class="p-space-md"><span class="px-2 py-0.5 rounded bg-surface-container-highest text-[#F59E0B] font-label-code text-[11px]">Alta</span></td>
+<td class="p-space-md text-primary">Moderado / Controlado</td>
+<td class="p-space-md">Media (Vía prototipos)</td>
+<td class="p-space-md">Alto (Planes de riesgo)</td>
+<td class="p-space-md">Al fin de cada vuelta/ciclo</td>
+<td class="p-space-md text-on-surface">Innovación de alta incertidumbre y videojuegos AAA</td>
+</tr>
+<!-- Row 5: Scrum -->
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="p-space-md font-headline-sm text-body-md font-semibold text-primary flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#06B6D4]"></span> Scrum (Ágil)
+              </td>
+<td class="p-space-md"><span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-code text-[11px]">Muy Alta</span></td>
+<td class="p-space-md text-tertiary font-semibold">Bajo</td>
+<td class="p-space-md text-tertiary font-semibold">Muy Rápida (1-2 semanas)</td>
+<td class="p-space-md">Ligero (Historias de usuario)</td>
+<td class="p-space-md text-primary font-semibold">Constante (Cada sprint review)</td>
+<td class="p-space-md text-on-surface">Startups, SaaS y aplicaciones móviles de consumo</td>
+</tr>
+<!-- Row 6: DevOps -->
+<tr class="hover:bg-surface-container-high/60 transition-colors">
+<td class="p-space-md font-headline-sm text-body-md font-semibold text-[#c0c1ff] flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#A855F7]"></span> DevOps
+              </td>
+<td class="p-space-md"><span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-code text-[11px]">Extrema</span></td>
+<td class="p-space-md text-tertiary font-semibold">Mínimo (Despliegue diario)</td>
+<td class="p-space-md text-tertiary font-semibold">Continua e Instantánea</td>
+<td class="p-space-md">Automatizada (Código/Pipelines)</td>
+<td class="p-space-md text-primary font-semibold">En tiempo real vía telemetría</td>
+<td class="p-space-md text-on-surface">Servicios Cloud de alta disponibilidad y Fintechs</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- SECTION 5: SELECTOR INTERACTIVO "QUÉ MODELO DEBO USAR EN MI PROYECTO" (WIDGET) -->
+<section class="w-full max-w-[1440px] mx-auto px-margin py-space-xl flex flex-col gap-space-lg" id="recomendador">
+<div class="rounded-xl bg-gradient-to-br from-surface-container to-surface-container-low p-space-lg sm:p-space-xl shadow-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs border-b border-surface-container-highest pb-space-sm">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[24px]">psychology</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider font-bold">Asistente de Decisión Arquitectónica</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Selector Inteligente: ¿Qué modelo se adapta a tu proyecto?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+          Responde a las siguientes 3 preguntas sencillas y el motor deducirá de inmediato el paradigma más eficiente para evitar sobrecostos y frustración en el equipo.
+        </p>
+</div>
+<!-- Interactive Decision Form Widget -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Question 1 -->
+<div class="flex flex-col gap-space-xs bg-surface-container-lowest p-space-md rounded-lg">
+<label class="font-headline-sm text-body-md font-semibold text-on-surface flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-[12px] font-bold">1</span>
+              ¿Qué tan definidos y estables son los requisitos?
+            </label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs pt-space-xs">
+<button class="q-btn-req text-left p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors font-body-sm text-body-sm text-on-surface-variant border-2 border-transparent" onclick="setAnswer('req', 'fixed', this)" type="button">
+<strong class="text-on-surface block">100% Fijos y Regulados</strong> No pueden cambiar (Normas legales o contratos cerrados).
+              </button>
+<button class="q-btn-req active-opt text-left p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors font-body-sm text-body-sm text-on-surface-variant border-2 border-primary" onclick="setAnswer('req', 'changing', this)" type="button">
+<strong class="text-on-surface block">Cambiantes / Inciertos</strong> Descubriremos necesidades conforme los clientes usen la app.
+              </button>
+</div>
+</div>
+<!-- Question 2 -->
+<div class="flex flex-col gap-space-xs bg-surface-container-lowest p-space-md rounded-lg">
+<label class="font-headline-sm text-body-md font-semibold text-on-surface flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-[12px] font-bold">2</span>
+              ¿Qué impacto tiene un error imprevisto en producción?
+            </label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs pt-space-xs">
+<button class="q-btn-risk text-left p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors font-body-sm text-body-sm text-on-surface-variant border-2 border-transparent" onclick="setAnswer('risk', 'critical', this)" type="button">
+<strong class="text-on-surface block">Crítico / Inaceptable</strong> Riesgo de vidas humanas, multas millonarias o pérdida de hardware.
+              </button>
+<button class="q-btn-risk active-opt text-left p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors font-body-sm text-body-sm text-on-surface-variant border-2 border-primary" onclick="setAnswer('risk', 'moderate', this)" type="button">
+<strong class="text-on-surface block">Tolerable / Corregible</strong> Se puede arreglar con una actualización rápida sin daño catastrófico.
+              </button>
+</div>
+</div>
+<!-- Question 3 -->
+<div class="flex flex-col gap-space-xs bg-surface-container-lowest p-space-md rounded-lg">
+<label class="font-headline-sm text-body-md font-semibold text-on-surface flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-[12px] font-bold">3</span>
+              ¿Cuándo necesita el cliente ver la primera versión funcional?
+            </label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs pt-space-xs">
+<button class="q-btn-time active-opt text-left p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors font-body-sm text-body-sm text-on-surface-variant border-2 border-primary" onclick="setAnswer('time', 'asap', this)" type="button">
+<strong class="text-on-surface block">Urgente (Días o Semanas)</strong> Necesitamos validar mercado y facturar de inmediato.
+              </button>
+<button class="q-btn-time text-left p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors font-body-sm text-body-sm text-on-surface-variant border-2 border-transparent" onclick="setAnswer('time', 'patient', this)" type="button">
+<strong class="text-on-surface block">Cuando esté 100% listo</strong> Meses o años; prima la perfección sobre la prisa.
+              </button>
+</div>
+</div>
+</div>
+<!-- Result Box (Dynamic Recommendation) -->
+<div class="lg:col-span-5 bg-surface-container-highest p-space-lg rounded-xl shadow-2xl flex flex-col gap-space-md sticky top-28">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-xs">
+<span class="font-label-caps text-label-caps text-tertiary font-bold">RECOMENDACIÓN ARQUITECTÓNICA</span>
+<span class="px-space-sm py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label-code text-[11px] font-semibold" id="match-badge">95% Compatibilidad</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-code text-label-code text-on-surface-variant" id="model-category">METODOLOGÍA DINÁMICA RECOMENDADA</span>
+<h3 class="font-headline-lg text-display-hero-mobile text-primary font-bold" id="model-title">Scrum (Marco Ágil)</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed" id="model-justification">
+            Tu proyecto requiere responder rápido al usuario y tolera pequeñas iteraciones. Scrum te permite lanzar un Producto Mínimo Viable (MVP) en 2 a 4 semanas, aprendiendo de las métricas reales y ajustando el rumbo sin arriesgar presupuestos desmesurados.
+          </p>
+<div class="p-space-sm rounded bg-surface-container-lowest flex flex-col gap-1 border-l-2 border-primary">
+<span class="font-label-code text-[11px] text-primary font-bold">Consejo de implementación rápida:</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="model-tip">Establece Sprints de 2 semanas con un Product Owner dedicado que priorice las historias con mayor retorno de inversión.</span>
+</div>
+<a class="w-full py-2.5 rounded-lg bg-primary text-on-primary font-headline-sm text-body-md text-center font-semibold hover:bg-primary-container hover:text-on-primary-container transition-colors shadow" href="#scrum" id="model-cta">
+            Leer Guía Completa de este Modelo
+          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Logic for Decision Tree Widget -->
+<script>
+    const userAnswers = {
+      req: 'changing',
+      risk: 'moderate',
+      time: 'asap'
+    };
+
+    function setAnswer(category, value, element) {
+      userAnswers[category] = value;
+      
+      // Update styling of buttons in this category
+      const buttons = document.querySelectorAll('.q-btn-' + category);
+      buttons.forEach(btn => {
+        btn.classList.remove('border-primary');
+        btn.classList.add('border-transparent');
+      });
+      element.classList.remove('border-transparent');
+      element.classList.add('border-primary');
+
+      calculateRecommendation();
+    }
+
+    function calculateRecommendation() {
+      const titleEl = document.getElementById('model-title');
+      const catEl = document.getElementById('model-category');
+      const justEl = document.getElementById('model-justification');
+      const tipEl = document.getElementById('model-tip');
+      const ctaEl = document.getElementById('model-cta');
+      const badgeEl = document.getElementById('match-badge');
+
+      if (userAnswers.risk === 'critical' && userAnswers.req === 'fixed') {
+        // High critical safety -> V-Model
+        titleEl.textContent = 'Modelo en V (V-Model)';
+        titleEl.className = 'font-headline-lg text-display-hero-mobile text-[#c0c1ff] font-bold';
+        catEl.textContent = 'INGENIERÍA DE ALTA CONFIABILIDAD';
+        justEl.textContent = 'Dado que los fallos son inaceptables y los requisitos son estables, el Modelo en V garantiza que cada línea de diseño se respalde con una batería estricta de pruebas antes del despliegue final.';
+        tipEl.textContent = 'Invierte fuertemente en la fase de especificación y genera los casos de prueba de aceptación antes de escribir el primer módulo.';
+        ctaEl.href = '#modelo-v';
+        badgeEl.textContent = '99% Compatibilidad';
+      } else if (userAnswers.risk === 'critical' && userAnswers.req === 'changing') {
+        // High risk but changing / unknown tech -> Spiral
+        titleEl.textContent = 'Modelo Espiral (Boehm)';
+        titleEl.className = 'font-headline-lg text-display-hero-mobile text-[#F59E0B] font-bold';
+        catEl.textContent = 'ANÁLISIS CONTINUO DE RIESGOS';
+        justEl.textContent = 'Tienes alta incertidumbre pero un alto costo ante el fracaso. La espiral te protegerá construyendo prototipos de prueba en cada vuelta para despejar dudas técnicas antes de comprometer capital mayor.';
+        tipEl.textContent = 'Contrata un especialista senior en análisis de riesgos técnicos para liderar la evaluación en el cuadrante 2 de cada ciclo.';
+        ctaEl.href = '#espiral';
+        badgeEl.textContent = '94% Compatibilidad';
+      } else if (userAnswers.req === 'fixed' && userAnswers.time === 'patient') {
+        // Classic Fixed Waterfall
+        titleEl.textContent = 'Modelo en Cascada (Waterfall)';
+        titleEl.className = 'font-headline-lg text-display-hero-mobile text-primary font-bold';
+        catEl.textContent = 'SECUENCIAL CLÁSICO Y PREDECIBLE';
+        justEl.textContent = 'Tus requisitos son inamovibles y tienes tiempo para ejecutar un proceso ordenado. Cascada te dará la mayor predictibilidad de costos, contratos transparentes y una documentación impecable.';
+        tipEl.textContent = 'Asegura la firma formal de aprobación de requisitos por parte del cliente antes de permitir que comience el diseño arquitectónico.';
+        ctaEl.href = '#cascada';
+        badgeEl.textContent = '92% Compatibilidad';
+      } else if (userAnswers.time === 'asap' && userAnswers.req === 'fixed') {
+        // Fast delivery with fixed modules -> Incremental
+        titleEl.textContent = 'Modelo Incremental';
+        titleEl.className = 'font-headline-lg text-display-hero-mobile text-tertiary font-bold';
+        catEl.textContent = 'ENTREGAS MODULARES RÁPIDAS';
+        justEl.textContent = 'Conoces la meta final fija, pero el mercado te exige entregar rápido. Construye el núcleo esencial primero (Incremento 1) y añade las características restantes en versiones sucesivas.';
+        tipEl.textContent = 'Dedica especial esfuerzo a que las APIs y la base de datos central puedan admitir los módulos futuros sin requerir refactorizaciones masivas.';
+        ctaEl.href = '#incremental';
+        badgeEl.textContent = '96% Compatibilidad';
+      } else if (userAnswers.time === 'asap' && userAnswers.risk === 'moderate') {
+        // Standard high velocity SaaS / Startup -> Scrum or DevOps
+        titleEl.textContent = 'Scrum + Prácticas DevOps';
+        titleEl.className = 'font-headline-lg text-display-hero-mobile text-primary font-bold';
+        catEl.textContent = 'AGILIDAD MODERNA CI/CD';
+        justEl.textContent = 'Es el estándar dorado para empresas de tecnología contemporáneas. Te permite pivotar ante el feedback del usuario en semanas y desplegar correcciones a producción con un solo clic automatizado.';
+        tipEl.textContent = 'Empareja los Sprints de Scrum con un pipeline básico de integración continua (CI) para probar automáticamente el código de cada desarrollador.';
+        ctaEl.href = '#scrum';
+        badgeEl.textContent = '98% Compatibilidad';
+      }
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest text-on-surface-variant"><div class="max-w-[1440px] mx-auto px-margin py-space-xl flex flex-col gap-space-xl"><div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg"><div class="md:col-span-5 flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded bg-primary-container flex items-center justify-center text-on-primary-container"><span class="material-symbols-outlined text-[16px]">terminal</span></div><span class="font-headline-sm text-headline-sm text-on-surface">CicloDev // Framework</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-md">Plataforma técnica de referencia curricular y visualización dinámica de paradigmas de ingeniería del software, estándares de calidad ISO/IEC 12207 y gobernanza de ciclo de vida.</p><div class="flex items-center gap-space-xs pt-space-xs"><span class="px-space-sm py-0.5 rounded-full bg-surface-container text-tertiary font-label-caps text-label-caps">SDLC v3.2</span><span class="px-space-sm py-0.5 rounded-full bg-surface-container text-secondary font-label-caps text-label-caps">CI/CD ALIGNED</span></div></div><div class="md:col-span-4 flex flex-col gap-space-sm"><span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Glosario Técnico Esencial</span><ul class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><span class="text-primary font-label-code text-label-code">WIP Limit:</span> Restricción estricta de flujo de trabajo en Kanban.</li><li><span class="text-primary font-label-code text-label-code">Gate Review:</span> Criterio formal de aprobación entre fases secuenciales.</li><li><span class="text-primary font-label-code text-label-code">Sprint Burndown:</span> Gráfico métrico de velocidad y trabajo residual.</li><li><span class="text-primary font-label-code text-label-code">Spike:</span> Iteración acotada para mitigar incertidumbre de arquitectura.</li></ul></div><div class="md:col-span-3 flex flex-col gap-space-sm"><span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Navegación del Módulo</span><div class="flex flex-col gap-space-xs font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="fases-del-sdlc" href="#">Fases y Entregables</a><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="6-modelos-de-desarrollo" href="#">Modelos Clásicos y Ágiles</a><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="tabla-comparativa" href="#">Matriz Multicriterio</a><a class="text-on-surface-variant hover:text-primary transition-colors" data-path="selector-de-proyectos" href="#">Árbol de Decisión</a></div></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-code text-label-code text-on-surface-variant/70"><span>© 2025 CicloDev Reference Platform. Licencia Educativa MIT.</span><span>Ingeniería de Software &amp; Arquitectura de Sistemas</span></div></div></footer></body></html>
